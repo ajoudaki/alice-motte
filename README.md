@@ -5,6 +5,8 @@ Design explorations for the official website of Alice Motte-Muñoz
 
 ## Structure
 
+Open `index.html` at the repo root to browse and launch all three designs.
+
 Three finalist design directions live side by side on `main`:
 
 | Folder | Direction | Character |
