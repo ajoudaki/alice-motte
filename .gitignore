@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+_shots/
+*_check*.jpg
+_c*.jpg
+node_modules/

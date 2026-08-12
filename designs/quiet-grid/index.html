@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alice Motte-Muñoz — Visual Artist, Zurich</title>
+<meta name="description" content="Alice Motte-Muñoz is a French-Filipina artist based in Zurich, working across photography, drawing, watercolour, ink, wax, printmaking and folded paper.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* ————————————————————————————————————————————————
+   THE QUIET GRID — Zurich Modern direction
+   Warm ivory ground · ink · one vermilion accent · one gold seam
+   ———————————————————————————————————————————————— */
+:root{
+  --ivory:#F3EFE6;
+  --ivory-deep:#ECE7DB;
+  --tender:#EDE4D0;
+  --ink:#1C1814;
+  --ink-body:#2E2921;
+  --ink-mute:#5F584A;
+  --hair:rgba(28,24,20,.16);
+  --hair-soft:rgba(28,24,20,.09);
+  --red:#C0361F;
+  --red-bright:#E14B2E;
+  --gold:#A8863C;
+  --paper-dark:#17130F;
+  --on-dark:#EFEAE0;
+  --on-dark-mute:#A99E8C;
+  --serif-d:'Cormorant Garamond','EB Garamond',Georgia,serif;
+  --serif:'EB Garamond',Georgia,serif;
+  --sans:'Inter','Lato',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --gap:clamp(16px,1.7vw,26px);
+  --pad:clamp(20px,4.5vw,56px);
+  --max:1344px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:88px}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+body{
+  background:var(--ivory);
+  color:var(--ink-body);
+  font-family:var(--serif);
+  font-size:clamp(16px,1.12vw,18px);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:#e8dcc8;color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+
+/* type utilities */
+.label{
+  font-family:var(--sans);
+  font-size:.66rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ink-mute);
+}
+.dot{font-style:normal;color:var(--red);padding:0 .28em}
+.u{ /* drawing underline */
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;
+  background-position:0 100%;
+  background-size:0% 1px;
+  transition:background-size .5s var(--ease),color .35s var(--ease);
+  padding-bottom:2px;
+}
+.u:hover,.u:focus-visible{background-size:100% 1px}
+:focus-visible{outline:1px solid var(--red);outline-offset:4px}
+
+/* layout */
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap)}
+
+/* ————— header ————— */
+/* Opaque ground, no backdrop blur: nothing scrolling beneath may ever
+   re-surface as a smear through the bar. Deterministic by construction. */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:var(--ivory);
+  border-bottom:1px solid var(--hair);
+}
+.site-inner{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:18px}
+.wordmark{
+  font-family:var(--serif);font-weight:500;font-size:1.02rem;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--ink);
+  font-feature-settings:"smcp";white-space:nowrap;
+}
+nav.main{display:flex;gap:clamp(14px,2.2vw,30px);align-items:baseline}
+nav.main a{
+  font-family:var(--sans);font-size:.66rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);
+  background-image:linear-gradient(var(--red),var(--red));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;
+  transition:background-size .5s var(--ease),color .35s var(--ease);
+  padding-bottom:3px;
+}
+nav.main a:hover,nav.main a:focus-visible{color:var(--red);background-size:100% 1px}
+.clock{
+  font-family:var(--sans);font-size:.66rem;font-weight:400;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-mute);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+/* ruler ticks — the grid made visible */
+.ticks{display:flex;justify-content:space-between;height:7px;margin-top:0}
+.ticks i{width:1px;background:var(--hair);height:7px}
+
+/* ————— hero ————— */
+section.hero{padding-top:0}
+.hero{min-height:calc(100svh - 74px);display:flex;flex-direction:column}
+.hero-main{align-items:start;flex:1;padding-top:clamp(56px,9vh,108px)}
+.hero-copy{grid-column:1/7;padding-top:clamp(10px,5vh,58px)}
+.hero-kicker{margin-bottom:clamp(28px,4.5vh,52px);display:flex;align-items:center;gap:14px}
+.hero-kicker::before{content:"";width:34px;height:1px;background:var(--red)}
+h1.display{
+  font-family:var(--serif-d);font-weight:300;color:var(--ink);
+  font-size:clamp(3.1rem,6.6vw,6.05rem);
+  line-height:1.02;letter-spacing:-.012em;
+}
+h1.display em{font-style:italic;font-weight:300}
+.hero-sub{
+  font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,1.55vw,1.42rem);
+  color:var(--ink-mute);max-width:24em;margin-top:clamp(18px,3vh,30px);line-height:1.5;
+}
+.hero-src{margin-top:clamp(20px,3.5vh,34px)}
+.hero-fig{grid-column:7/13}
+figure{position:relative}
+.frame{overflow:hidden;outline:1px solid var(--hair-soft);outline-offset:-1px;background:var(--ivory-deep)}
+.frame img{width:100%;transition:transform 1.6s var(--ease)}
+figure:hover .frame img{transform:scale(1.014)}
+figcaption{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+figcaption::before{content:"";width:14px;height:1px;background:var(--red);transform:translateY(-4px)}
+.cap-t{font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--ink)}
+.cap-d{font-family:var(--sans);font-size:.62rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
+.hero-strip{border-top:1px solid var(--hair);margin-top:clamp(40px,7vh,72px);padding-top:16px;padding-bottom:22px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+/* ————— sections ————— */
+section{padding-top:clamp(90px,13vh,150px)}
+.sec-head{border-top:1px solid var(--hair);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:clamp(44px,7vh,76px)}
+.sec-head .note{font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--ink-mute);text-align:right}
+
+/* practice */
+.kintsugi{
+  grid-column:1/11;
+  font-family:var(--serif-d);font-weight:300;color:var(--ink);
+  font-size:clamp(1.9rem,3.6vw,3.3rem);line-height:1.22;letter-spacing:-.008em;
+  max-width:22em;
+}
+.gs{position:relative;white-space:nowrap}
+.gs svg{position:absolute;left:0;bottom:-.14em;width:100%;height:.24em;overflow:visible}
+.gs path{
+  stroke:var(--gold);stroke-width:1.4;fill:none;vector-effect:non-scaling-stroke;
+  stroke-dasharray:1;stroke-dashoffset:1;
+  transition:stroke-dashoffset 2.2s var(--ease) .3s;
+}
+.in .gs path{stroke-dashoffset:0}
+.practice-cols{margin-top:clamp(44px,7vh,72px)}
+.practice-body{grid-column:1/7;max-width:33em}
+.practice-body p+p{margin-top:1.2em}
+.tempo{grid-column:8/13;align-self:start}
+.tempo-lead{font-family:var(--serif);font-style:italic;color:var(--ink-mute);font-size:1.02rem;margin-bottom:18px}
+.tempo dl{border-top:1px solid var(--hair)}
+.tempo .row{display:grid;grid-template-columns:11ch 1fr;gap:18px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--hair)}
+.tempo dt{font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.17em;text-transform:uppercase;color:var(--ink)}
+.tempo dd{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--ink-mute)}
+
+/* movements */
+.movements-intro{margin-bottom:clamp(56px,9vh,96px)}
+.movements-intro .tagline{
+  grid-column:1/9;font-family:var(--serif-d);font-weight:300;color:var(--ink);
+  font-size:clamp(1.5rem,2.7vw,2.5rem);letter-spacing:.06em;
+}
+.movements-intro .arc{grid-column:9/13;align-self:end;font-family:var(--serif);font-style:italic;font-size:.98rem;color:var(--ink-mute)}
+.movement{position:relative;padding-bottom:clamp(70px,11vh,120px)}
+.movement::before{ /* the spine */
+  content:"";position:absolute;top:0;bottom:0;left:25%;width:1px;
+  background:linear-gradient(var(--hair-soft),var(--hair-soft));
+}
+.mv-grid{row-gap:0}
+.mv-no{
+  grid-column:1/3;font-family:var(--serif-d);font-weight:300;
+  font-size:clamp(3.6rem,6.5vw,6rem);line-height:.9;color:var(--ink);opacity:.16;
+  font-variant-numeric:oldstyle-nums;
+}
+.mv-titlewrap{grid-column:4/10}
+.mv-titlewrap .label{display:block;margin-bottom:10px}
+.mv-title{font-family:var(--serif-d);font-weight:300;font-size:clamp(2.1rem,3.6vw,3.4rem);line-height:1;color:var(--ink);letter-spacing:-.01em}
+.mv-desc{grid-column:10/13;align-self:end;font-family:var(--serif);font-style:italic;font-size:.96rem;line-height:1.55;color:var(--ink-mute);text-align:right}
+.mv-body{margin-top:clamp(40px,6.5vh,68px);row-gap:clamp(56px,9vh,100px)}
+.aph{
+  grid-column:1/4;align-self:start;padding-right:clamp(12px,2vw,30px);
+  padding-top:clamp(6px,1vh,14px);
+  font-family:var(--serif);font-style:italic;font-size:clamp(1.06rem,1.3vw,1.24rem);
+  line-height:1.6;color:var(--ink-mute);
+}
+.aph::before{content:"";display:block;width:34px;height:1px;background:var(--hair);margin-bottom:18px}
+/* figure placements — asymmetry that breathes */
+.m1 .aph{grid-row:1;grid-column:1/5;max-width:20em}
+.m1 .f2{grid-column:7/13}
+/* the tender plate — for one intimate photograph the grid gives:
+   the spine disappears behind a warm field, the plate sits centred */
+.tender{grid-column:3/11;position:relative;z-index:1;background:var(--tender);
+  padding:clamp(34px,5vw,68px) clamp(22px,4vw,60px) clamp(28px,4vw,52px)}
+.tender .frame{width:min(58%,470px);margin:0 auto;outline-color:rgba(28,24,20,.07)}
+.tender figcaption{display:block;text-align:center;margin-top:clamp(18px,2.6vh,26px)}
+.tender figcaption::before{content:"";display:block;width:14px;height:1px;background:var(--red);margin:0 auto 14px;transform:none}
+.tender .tcap{display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tender-line{margin:clamp(16px,2.4vh,24px) auto 0;max-width:21em;
+  font-family:var(--serif-d);font-style:italic;font-weight:300;
+  font-size:clamp(1.14rem,1.55vw,1.44rem);line-height:1.45;color:var(--ink)}
+.m2 .f1{grid-column:4/11}
+.m2 .f2{grid-column:6/13}
+.m3 .f1{grid-column:8/13}
+.m3 .aph{grid-row:1}
+.m3 .f2{grid-column:4/10}
+.m4 .f1{grid-column:4/8}
+.m4 .f2{grid-column:9/13;margin-top:clamp(60px,10vh,120px)}
+.m4 .f3{grid-column:5/11}
+
+/* reveals */
+.rv,.rv-soft{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+/* the tender plate arrives as a slow breath — pure fade, no travel */
+.js .rv-soft{opacity:0;transition:opacity 1.9s var(--ease)}
+.js .rv-soft.in{opacity:1}
+
+/* ————— index ————— */
+.index-note{grid-column:1/7;font-family:var(--serif);font-style:italic;color:var(--ink-mute);font-size:1.02rem;margin-bottom:clamp(36px,5vh,56px);max-width:30em}
+table.idx{width:100%;border-collapse:collapse}
+.idx th{
+  font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-mute);text-align:left;
+  border-bottom:1px solid var(--hair);padding:0 12px 10px 0;
+}
+.idx td{border-bottom:1px solid var(--hair-soft);padding:13px 12px 13px 0;vertical-align:baseline}
+.idx tbody tr{transition:background .4s var(--ease)}
+.idx tbody tr:hover{background:rgba(28,24,20,.038)}
+.idx .no{font-family:var(--sans);font-size:.66rem;color:var(--ink-mute);width:3ch;font-variant-numeric:tabular-nums;transition:color .35s var(--ease)}
+.idx .work{font-family:var(--serif);font-style:italic;font-size:1.07rem;color:var(--ink);transition:color .35s var(--ease)}
+.idx .wk-d{font-family:var(--sans);font-style:normal;font-size:.62rem;font-weight:400;letter-spacing:.06em;color:var(--ink-mute);margin-left:10px}
+.idx tbody tr:hover .work{color:var(--red)}
+.idx tbody tr:hover .no{color:var(--red)}
+.idx .yr{font-family:var(--sans);font-size:.66rem;letter-spacing:.08em;color:var(--ink-mute);width:6ch;font-variant-numeric:tabular-nums}
+.idx .med{font-family:var(--sans);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);width:24ch;white-space:nowrap}
+/* hover preview — kept beneath the header (z-index) and clamped below it (JS);
+   hidden by visibility, not opacity alone, so it can never leak into a render */
+#preview{
+  position:fixed;left:0;top:0;z-index:40;width:min(300px,26vw);pointer-events:none;
+  opacity:0;visibility:hidden;
+  transition:opacity .4s var(--ease),visibility 0s linear .4s;
+  outline:1px solid var(--hair);background:var(--ivory-deep);
+  box-shadow:0 22px 48px rgba(28,24,20,.13);
+}
+#preview.on{opacity:1;visibility:visible;transition:opacity .4s var(--ease)}
+#preview img{width:100%}
+
+/* ————— about ————— */
+.bio{grid-column:1/8;max-width:36em}
+.bio p+p{margin-top:1.2em}
+.about-fig{grid-column:9/13;align-self:start}
+.rec{margin-top:clamp(64px,9vh,100px)}
+.rec-list{grid-column:1/9;border-top:1px solid var(--hair)}
+.rec-row{display:grid;grid-template-columns:6ch 1fr;gap:20px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--hair-soft)}
+.rec-row .yr{font-family:var(--sans);font-size:.68rem;letter-spacing:.1em;color:var(--ink-mute);font-variant-numeric:tabular-nums}
+.rec-row .what{font-family:var(--serif);font-size:1.05rem;color:var(--ink-body)}
+.coll{grid-column:9/13;align-self:start}
+.coll p{font-family:var(--serif);font-size:1rem;color:var(--ink-mute);margin-top:16px;line-height:1.7}
+
+/* ————— coda — the book’s closing line ————— */
+.coda{padding-top:clamp(120px,17vh,200px);text-align:center}
+.coda-line{
+  font-family:var(--serif-d);font-style:italic;font-weight:300;color:var(--ink);
+  font-size:clamp(1.5rem,2.6vw,2.4rem);line-height:1.34;letter-spacing:-.004em;
+  max-width:25em;margin:0 auto;
+}
+.coda-line::before{content:"";display:block;width:34px;height:1px;background:var(--red);margin:0 auto clamp(26px,4vh,40px)}
+.coda-src{display:block;margin-top:clamp(22px,3.5vh,32px)}
+
+/* ————— footer ————— */
+footer.site{
+  margin-top:clamp(100px,15vh,170px);
+  background:var(--paper-dark);color:var(--on-dark);
+}
+.foot-inner{padding-top:clamp(70px,10vh,110px);padding-bottom:44px}
+.foot-label{color:var(--on-dark-mute)}
+.foot-label::after{content:"";display:block;width:34px;height:1px;background:var(--red-bright);margin-top:12px}
+.avail{font-family:var(--serif);font-style:italic;color:var(--on-dark-mute);font-size:1.05rem;max-width:32em;margin-top:26px}
+a.mail{
+  display:inline-block;margin-top:18px;
+  font-family:var(--serif-d);font-weight:300;color:var(--on-dark);
+  font-size:clamp(1.5rem,3.4vw,3rem);letter-spacing:.005em;line-height:1.15;
+  background-image:linear-gradient(var(--red-bright),var(--red-bright));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;
+  transition:background-size .6s var(--ease);
+  padding-bottom:4px;overflow-wrap:anywhere;
+}
+a.mail:hover,a.mail:focus-visible{background-size:100% 1px}
+.foot-cols{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);row-gap:34px;margin-top:clamp(52px,8vh,84px)}
+.fc{grid-column:span 3}
+.fc .label{color:var(--on-dark-mute);display:block;margin-bottom:12px}
+.fc a,.fc .v{font-family:var(--serif);font-size:1rem;color:var(--on-dark)}
+.foot-bottom{
+  border-top:1px solid rgba(239,234,224,.16);margin-top:clamp(52px,8vh,84px);padding-top:20px;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline;
+}
+.foot-tag{font-family:var(--sans);font-size:.62rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-mute)}
+.foot-tag .dot{color:var(--red-bright)}
+.copy{font-family:var(--sans);font-size:.62rem;letter-spacing:.06em;color:var(--on-dark-mute)}
+a.top{font-family:var(--sans);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark-mute)}
+a.top:hover{color:var(--red-bright)}
+
+/* ————— boot (arrival) ————— */
+@media (prefers-reduced-motion:no-preference){
+  .boot{animation:rise 1s var(--ease) both}
+  .boot.b2{animation-delay:.12s}.boot.b3{animation-delay:.24s}.boot.b4{animation-delay:.36s}
+  .hero-fig .frame{animation:wipe 1.5s var(--ease) .25s both}
+  .hero-fig figcaption{animation:rise 1s var(--ease) .9s both}
+  header.site .site-inner{animation:fade 1.2s ease .1s both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .rv-soft{opacity:1;transform:none}
+  .gs path{stroke-dashoffset:0}
+}
+
+/* ————— responsive ————— */
+/* in-between widths (~1000–1200): loosen the margin column so nothing crowds */
+@media (min-width:981px) and (max-width:1200px){
+  .aph{grid-column:1/4;font-size:1.02rem}
+  .m1 .aph{grid-column:1/6}
+  .tender{grid-column:3/11}
+  .tender .frame{width:min(64%,470px)}
+  .mv-desc{grid-column:9/13}
+  .mv-titlewrap{grid-column:4/9}
+  .tempo .row{grid-template-columns:10ch 1fr;gap:14px}
+}
+@media (max-width:980px){
+  .hero-copy{grid-column:1/13;padding-top:8px}
+  .hero-fig{grid-column:2/13;margin-top:48px}
+  .movement::before{display:none}
+  .mv-no{grid-column:1/3}
+  .mv-titlewrap{grid-column:3/10}
+  .mv-desc{grid-column:1/13;text-align:left;margin-top:16px}
+  .aph{grid-column:1/13;max-width:26em;grid-row:auto}
+  .m1 .aph{grid-column:1/13;max-width:26em}
+  .tender{grid-column:1/13;padding:clamp(28px,6vw,56px) clamp(20px,5vw,48px) clamp(26px,5vw,44px)}
+  .tender .frame{width:min(72%,470px)}
+  .m1 .f2{grid-column:3/13}
+  .m2 .f1{grid-column:1/11}.m2 .f2{grid-column:3/13}
+  .m3 .f1{grid-column:4/13}.m3 .f2{grid-column:1/11}
+  .m4 .f1{grid-column:1/8}.m4 .f2{grid-column:8/13;margin-top:clamp(40px,8vh,80px)}.m4 .f3{grid-column:2/12}
+  .kintsugi{grid-column:1/13}
+  .practice-body{grid-column:1/13}
+  .tempo{grid-column:1/13;margin-top:44px;max-width:34em}
+  .movements-intro .tagline{grid-column:1/13}
+  .movements-intro .arc{grid-column:1/13;margin-top:14px}
+  .index-note{grid-column:1/13}
+  .bio{grid-column:1/13}
+  .about-fig{grid-column:1/9;margin-top:44px}
+  .rec-list{grid-column:1/13}
+  .coll{grid-column:1/13;margin-top:40px;max-width:36em}
+  .fc{grid-column:span 6}
+}
+@media (max-width:640px){
+  .site-inner{flex-direction:column;gap:10px;align-items:flex-start;padding-top:14px;padding-bottom:12px}
+  nav.main{flex-wrap:wrap;gap:14px 18px}
+  .clock{display:none}
+  .hero{min-height:0}
+  .hero-fig{grid-column:1/13}
+  .hero-strip{flex-direction:column;gap:8px}
+  .mv-no{font-size:2.6rem}
+  .m4 .f1,.m4 .f2{grid-column:1/13;margin-top:0}
+  .m1 .f2,.m2 .f1,.m2 .f2,.m3 .f1,.m3 .f2,.m4 .f3{grid-column:1/13}
+  .tender .frame{width:100%}
+  .tender-line{font-size:1.08rem}
+  .idx .med,th.med{display:none}
+  .idx td{padding:11px 8px 11px 0}
+  .idx .wk-d{display:block;margin-left:0;margin-top:2px}
+  .tempo .row{grid-template-columns:1fr;gap:2px}
+  .sec-head{flex-direction:column;gap:8px}
+  .sec-head .note{text-align:left}
+  .coda-line{max-width:17em}
+  .foot-cols .fc{grid-column:span 12}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="wordmark" href="#top">Alice Motte-Muñoz</a>
+    <nav class="main" aria-label="Primary">
+      <a href="#practice">Practice</a>
+      <a href="#works">Works</a>
+      <a href="#index">Index</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="clock" id="clock" aria-hidden="true">Zürich&nbsp;··:··</span>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ————— Arrival ————— -->
+  <section class="hero wrap" aria-label="Introduction">
+    <div class="hero-main grid">
+      <div class="hero-copy">
+        <p class="hero-kicker label boot"><span>French–Filipina visual artist<i class="dot">·</i>Zurich</span></p>
+        <h1 class="display boot b2">Grace is not<br><em>perfection.</em></h1>
+        <p class="hero-sub boot b3">It is the capacity to remain open while changing.</p>
+        <p class="label hero-src boot b4">On Grace<i class="dot">·</i>from the artist’s book</p>
+      </div>
+      <figure class="hero-fig">
+        <div class="frame">
+          <img src="assets/img/photo-reflections-and-reflexions.jpg" width="2048" height="1536" alt="Black-and-white self-portrait fragmented by reflective surfaces and feathers" fetchpriority="high">
+        </div>
+        <figcaption>
+          <span class="cap-t">Reflections and Reflexions</span>
+          <span class="cap-d">2021 · Archival pigment print</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="hero-strip">
+      <span class="label">Photography<i class="dot">·</i>Drawing<i class="dot">·</i>Watercolour<i class="dot">·</i>Ink<i class="dot">·</i>Wax<i class="dot">·</i>Printmaking<i class="dot">·</i>Folded paper</span>
+      <span class="label">The body as a site of memory</span>
+    </div>
+  </section>
+
+  <!-- ————— Practice ————— -->
+  <section id="practice" class="wrap">
+    <div class="sec-head">
+      <span class="label">Practice</span>
+      <span class="note">making as a way of listening closely to what is changing</span>
+    </div>
+    <div class="grid rv">
+      <p class="kintsugi">“I treat my scars as
+        <span class="gs">golden seams,<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 C 28 3, 52 10, 88 6 S 148 2, 190 8 S 262 10, 300 5" pathLength="1"/></svg></span>
+        employing a kintsugi ethos.”</p>
+    </div>
+    <div class="grid practice-cols">
+      <div class="practice-body rv">
+        <p>My work begins with attention: the pause before a gesture, the weight of light, the movement of ink across paper, the intimacy of a body at rest. Working across photography, watercolour, ink, wax, printmaking and folded paper, I am drawn to states that resist fixed definition — between fragility and strength, stillness and movement, presence and disappearance.</p>
+        <p>Kintsugi offers an enduring image: a fracture need not be disguised in order for a form to remain whole. The works gathered here do not document suffering. They attend instead to the ways presence persists — in care, movement, colour and the decision to begin again.</p>
+      </div>
+      <aside class="tempo rv" aria-label="Materials and their tempos">
+        <p class="tempo-lead">Each material carries its own tempo.</p>
+        <dl>
+          <div class="row"><dt>Photography</dt><dd>fixes a fleeting encounter</dd></div>
+          <div class="row"><dt>Water &amp; pigment</dt><dd>remain mobile</dd></div>
+          <div class="row"><dt>Wax</dt><dd>holds the memory of heat</dd></div>
+          <div class="row"><dt>Folded paper</dt><dd>turns a flat surface into a body</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ————— Works in four movements ————— -->
+  <section id="works" class="wrap">
+    <div class="sec-head">
+      <span class="label">Works<i class="dot">·</i>in four movements</span>
+      <span class="note">from black-and-white photography to vivid colour on paper</span>
+    </div>
+
+    <div class="grid movements-intro rv">
+      <p class="tagline">Grace<i class="dot">·</i>Gesture<i class="dot">·</i>Presence<i class="dot">·</i>Light</p>
+      <p class="arc">The four movements of her artist’s book give the works their order.</p>
+    </div>
+
+    <!-- 01 Breath -->
+    <article class="movement m1">
+      <div class="grid mv-grid rv">
+        <span class="mv-no" aria-hidden="true">01</span>
+        <div class="mv-titlewrap">
+          <span class="label">Movement 01</span>
+          <h2 class="mv-title">Breath</h2>
+        </div>
+        <p class="mv-desc">interiors, sleeping figures, acts of care</p>
+      </div>
+      <div class="grid mv-body">
+        <p class="aph rv">“Before transformation, there is attention.”</p>
+        <figure class="tender rv-soft">
+          <div class="frame"><img loading="lazy" decoding="async" src="assets/img/photo-maternal-sleep.jpg" width="1936" height="1936" alt="Black-and-white photograph of a sleeping figure in pale bedding"></div>
+          <figcaption>
+            <span class="tcap"><span class="cap-t">Maternal Sleep</span><span class="cap-d">Archival pigment print</span></span>
+            <p class="tender-line">“What is almost imperceptible can still alter the direction of a life.”</p>
+          </figcaption>
+        </figure>
+        <figure class="f2 rv">
+          <div class="frame"><img loading="lazy" decoding="async" src="assets/img/photo-afternoon-light-interior.jpg" width="2048" height="1536" alt="Black-and-white interior with reclining figures on a bed in afternoon light"></div>
+          <figcaption><span class="cap-t">Afternoon Light</span><span class="cap-d">Archival pigment print</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 02 Becoming -->
+    <article class="movement m2">
+      <div class="grid mv-grid rv">
+        <span class="mv-no" aria-hidden="true">02</span>
+        <div class="mv-titlewrap">
+          <span class="label">Movement 02</span>
+          <h2 class="mv-title">Becoming</h2>
+        </div>
+        <p class="mv-desc">gesture and rhythm — pigment exceeds contour</p>
+      </div>
+      <div class="grid mv-body">
+        <p class="aph rv">“Gesture is a form of arrival.”</p>
+        <figure class="f1 rv">
+          <div class="frame"><img loading="lazy" decoding="async" src="assets/img/drawing-gestural-figures.jpg" width="2047" height="1421" alt="Group of small gestural black figures in varied movement"></div>
+          <figcaption><span class="cap-t">Orchestra of Gesture</span><span class="cap-d">Graphite drawing</span></figcaption>
+        </figure>
+        <figure class="f2 rv">
+          <div class="frame"><img loading="lazy" decoding="async" src="assets/img/paper-still-becoming-blue.jpg" width="2048" height="1536" alt="Blue gestural human form with splashes and fine lines"></div>
+          <figcaption><span class="cap-t">Still Becoming</span><span class="cap-d">Work on paper</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 03 Thresholds -->
+    <article class="movement m3">
+      <div class="grid mv-grid rv">
+        <span class="mv-no" aria-hidden="true">03</span>
+        <div class="mv-titlewrap">
+          <span class="label">Movement 03</span>
+          <h2 class="mv-title">Thresholds</h2>
+        </div>
+        <p class="mv-desc">scale, identity and orientation become unstable</p>
+      </div>
+      <div class="grid mv-body">
+        <p class="aph rv">“The threshold is not a border. It is a place where perception is remade.”</p>
+        <figure class="f1 rv">
+          <div class="frame"><img loading="lazy" decoding="async" src="assets/img/photo-dignity.jpg" width="2048" height="2018" alt="High-contrast black-and-white seated figure in profile with doubled silhouette"></div>
+          <figcaption><span class="cap-t">Dignity</span><span class="cap-d">2020 · Archival pigment print</span></figcaption>
+        </figure>
+        <figure class="f2 rv">
+          <div class="frame"><img loading="lazy" decoding="async" src="assets/img/photo-passage.jpg" width="2048" height="1536" alt="Sculptural figure sleeping on pavement as pedestrians pass"></div>
+          <figcaption><span class="cap-t">Passage</span><span class="cap-d">Archival pigment print</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 04 Light -->
+    <article class="movement m4">
+      <div class="grid mv-grid rv">
+        <span class="mv-no" aria-hidden="true">04</span>
+        <div class="mv-titlewrap">
+          <span class="label">Movement 04</span>
+          <h2 class="mv-title">Light</h2>
+        </div>
+        <p class="mv-desc">colour as energy and gratitude</p>
+      </div>
+      <div class="grid mv-body">
+        <p class="aph rv">“Light is not an escape from difficulty; it is something discovered through it.”</p>
+        <figure class="f1 rv">
+          <div class="frame"><img loading="lazy" decoding="async" src="assets/img/paper-rising-red-figure.jpg" width="1536" height="2048" alt="Vivid red gestural figure on pale ground"></div>
+          <figcaption><span class="cap-t">Rising</span><span class="cap-d">Work on paper</span></figcaption>
+        </figure>
+        <figure class="f2 rv">
+          <div class="frame"><img loading="lazy" decoding="async" src="assets/img/paper-emergence-teal-monotype.jpg" width="2048" height="2048" alt="Teal and black abstract monotype of mirrored rounded forms"></div>
+          <figcaption><span class="cap-t">Emergence</span><span class="cap-d">Monotype</span></figcaption>
+        </figure>
+        <figure class="f3 rv">
+          <div class="frame"><img loading="lazy" decoding="async" src="assets/img/paper-fragmented-watercolour.jpg" width="1536" height="1104" alt="Colourful fragmented composition in red, blue, violet and gold"></div>
+          <figcaption><span class="cap-t">Untitled</span><span class="cap-d">Watercolour</span></figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- ————— Index of works ————— -->
+  <section id="index" class="wrap">
+    <div class="sec-head">
+      <span class="label">Index of works</span>
+      <span class="note">rest the cursor on a line to see the work</span>
+    </div>
+    <div class="grid">
+      <p class="index-note rv">Full catalogue details, dimensions, edition information and availability are available on request.</p>
+    </div>
+    <table class="idx rv" id="idx">
+      <thead>
+        <tr><th class="no" scope="col">№</th><th scope="col">Work</th><th class="yr" scope="col">Year</th><th class="med" scope="col">Medium</th></tr>
+      </thead>
+      <tbody>
+        <tr data-img="assets/img/photo-reflections-and-reflexions.jpg"><td class="no">01</td><td class="work">Reflections and Reflexions</td><td class="yr">2021</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-maternal-sleep.jpg"><td class="no">02</td><td class="work">Maternal Sleep</td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-dignity.jpg"><td class="no">03</td><td class="work">Dignity</td><td class="yr">2020</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-mother-and-child.jpg"><td class="no">04</td><td class="work">Mother and Child</td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-suspended-figures.jpg"><td class="no">05</td><td class="work">Suspended Figures</td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-touch.jpg"><td class="no">06</td><td class="work">Touch</td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-passage.jpg"><td class="no">07</td><td class="work">Passage</td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-passing.jpg"><td class="no">08</td><td class="work">Passing</td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-orchid-portrait.jpg"><td class="no">09</td><td class="work">Orchid Portrait</td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-holding-on.jpg"><td class="no">10</td><td class="work">Holding On</td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-afternoon-light-interior.jpg"><td class="no">11</td><td class="work">Afternoon Light</td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-chrysalis-botanical-portrait.jpg"><td class="no">12</td><td class="work">Chrysalis</td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/photo-plant-shadow-self-portrait.jpg"><td class="no">13</td><td class="work">Untitled<span class="wk-d">(self-portrait with plant shadow)</span></td><td class="yr">—</td><td class="med">Archival pigment print</td></tr>
+        <tr data-img="assets/img/drawing-reverie.jpg"><td class="no">14</td><td class="work">Reverie</td><td class="yr">2019</td><td class="med">Graphite drawing</td></tr>
+        <tr data-img="assets/img/drawing-portrait-bucket-hat.jpg"><td class="no">15</td><td class="work">Untitled<span class="wk-d">(portrait in a bucket hat)</span></td><td class="yr">—</td><td class="med">Graphite drawing</td></tr>
+        <tr data-img="assets/img/drawing-gestural-figures.jpg"><td class="no">16</td><td class="work">Orchestra of Gesture</td><td class="yr">—</td><td class="med">Graphite drawing</td></tr>
+        <tr data-img="assets/img/paper-emergence-teal-monotype.jpg"><td class="no">17</td><td class="work">Emergence</td><td class="yr">—</td><td class="med">Monotype</td></tr>
+        <tr data-img="assets/img/paper-flight-butterflies.jpg"><td class="no">18</td><td class="work">Flight</td><td class="yr">—</td><td class="med">Folded paper</td></tr>
+        <tr data-img="assets/img/paper-flight-study-red-monotype.jpg"><td class="no">19</td><td class="work">Flight Study</td><td class="yr">—</td><td class="med">Monotype</td></tr>
+        <tr data-img="assets/img/paper-rising-form-red-wax.jpg"><td class="no">20</td><td class="work">Rising Form</td><td class="yr">—</td><td class="med">Wax</td></tr>
+        <tr data-img="assets/img/paper-renewal-watercolour.jpg"><td class="no">21</td><td class="work">Renewal</td><td class="yr">—</td><td class="med">Watercolour</td></tr>
+        <tr data-img="assets/img/paper-rising-red-figure.jpg"><td class="no">22</td><td class="work">Rising</td><td class="yr">—</td><td class="med">Work on paper</td></tr>
+        <tr data-img="assets/img/paper-fragmented-watercolour.jpg"><td class="no">23</td><td class="work">Untitled<span class="wk-d">(fragmented composition)</span></td><td class="yr">—</td><td class="med">Watercolour</td></tr>
+        <tr data-img="assets/img/paper-breath-turquoise.jpg"><td class="no">24</td><td class="work">Breath</td><td class="yr">—</td><td class="med">Work on paper</td></tr>
+        <tr data-img="assets/img/paper-weightless-violet-wax.jpg"><td class="no">25</td><td class="work">Weightless</td><td class="yr">—</td><td class="med">Wax</td></tr>
+        <tr data-img="assets/img/paper-still-becoming-blue.jpg"><td class="no">26</td><td class="work">Still Becoming</td><td class="yr">—</td><td class="med">Work on paper</td></tr>
+        <tr data-img="assets/img/paper-reflections-print.jpg"><td class="no">27</td><td class="work">Reflections</td><td class="yr">—</td><td class="med">Print</td></tr>
+        <tr data-img="assets/img/paper-first-light-watercolour.jpg"><td class="no">28</td><td class="work">First Light</td><td class="yr">—</td><td class="med">Watercolour</td></tr>
+        <tr data-img="assets/img/paper-ember-red-violet.jpg"><td class="no">29</td><td class="work">Ember</td><td class="yr">—</td><td class="med">Watercolour</td></tr>
+      </tbody>
+    </table>
+    <div id="preview" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <!-- ————— About ————— -->
+  <section id="about" class="wrap">
+    <div class="sec-head">
+      <span class="label">About</span>
+      <span class="note">“Becoming is not an arrival. It is a practice of attention.”</span>
+    </div>
+    <div class="grid">
+      <div class="bio rv">
+        <p>Alice Motte-Muñoz is a French-Filipina artist based in Zurich. Her practice moves across photography, drawing, watercolour, ink, wax, printmaking and folded paper, bringing intimate observation into dialogue with gesture, material change and cultural hybridity.</p>
+        <p>She studied Art History at the Courtauld Institute of Art, Classical and Decorative Arts of Asia at the British Museum, and Fine Arts and Humanities at the Royal College of Art. She has also undertaken programmes at the Slade School of Fine Art and the Royal Drawing School.</p>
+        <p>Born into French and Filipino heritage, she has lived and worked in London, Paris, Hong Kong and Manila. Her work explores the body as a site of memory, cultural crossing and continual formation.</p>
+      </div>
+      <figure class="about-fig rv">
+        <div class="frame"><img loading="lazy" decoding="async" src="assets/img/photo-plant-shadow-self-portrait.jpg" width="2048" height="1536" alt="High-key black-and-white self-portrait with a plant shadow across the face"></div>
+        <figcaption><span class="cap-t">Untitled</span><span class="cap-d">Self-portrait · Archival pigment print</span></figcaption>
+      </figure>
+    </div>
+    <div class="grid rec">
+      <div class="rec-list rv" role="list" aria-label="Recognition">
+        <div class="rec-row" role="listitem"><span class="yr">2025</span><span class="what">Spotlight Artist, The Wick</span></div>
+        <div class="rec-row" role="listitem"><span class="yr">2023</span><span class="what">Second Prize, Photo Menton EMAP Award, France</span></div>
+        <div class="rec-row" role="listitem"><span class="yr">2022</span><span class="what">Finalist, ING Bank Discerning Eye Award, UK</span></div>
+        <div class="rec-row" role="listitem"><span class="yr">2021</span><span class="what">Longlisted and highly commended, Ruth Borchard Self-Portrait Prize, UK</span></div>
+        <div class="rec-row" role="listitem"><span class="yr">2021</span><span class="what">Selected, Scottish Society of Artists 123rd Annual Exhibition</span></div>
+        <div class="rec-row" role="listitem"><span class="yr">2020</span><span class="what">Finalist, Ingram Collection Prize, UK</span></div>
+        <div class="rec-row" role="listitem"><span class="yr">2020</span><span class="what">Shortlisted, Derwent Art Prize, UK</span></div>
+        <div class="rec-row" role="listitem"><span class="yr">2019</span><span class="what">First Prize, Trinity Buoy Wharf Drawing Prize, UK — selected from 1,801 submissions</span></div>
+        <div class="rec-row" role="listitem"><span class="yr">2019</span><span class="what">Finalist, ING Bank Discerning Eye Award, UK</span></div>
+      </div>
+      <aside class="coll rv">
+        <span class="label">Collections &amp; commissions</span>
+        <p>80 Strand Collection, London (commissioned works, permanent collection) · Mirazur, Menton (commissioned works) · Private collections in London, Brussels, New York, Hong Kong, Manila, Singapore, Amsterdam, France and the Philippines.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ————— Coda ————— -->
+  <section class="coda wrap" aria-label="Closing line">
+    <p class="coda-line rv">To make is to attend to what is changing — and to begin again without erasing what came before.</p>
+    <span class="label coda-src rv">Closing lines<i class="dot">·</i>from the artist’s book</span>
+  </section>
+
+</main>
+
+<!-- ————— Contact / colophon ————— -->
+<footer class="site" id="contact">
+  <div class="wrap foot-inner">
+    <span class="label foot-label">Enquiries</span>
+    <p class="avail">Full catalogue details, dimensions, edition information and availability are available on request.</p>
+    <a class="mail u" href="mailto:alicemottemunoz@gmail.com">alicemottemunoz@gmail.com</a>
+    <div class="foot-cols">
+      <div class="fc"><span class="label">Studio</span><span class="v">Zurich, Switzerland</span></div>
+      <div class="fc"><span class="label">Instagram</span><a class="u" href="https://www.instagram.com/alicemottemunozart" rel="noopener">@alicemottemunozart</a></div>
+      <div class="fc"><span class="label">Press</span><a class="u" href="https://thewickculture.com/spotlight-alice-motte-munoz/" rel="noopener">The Wick — Spotlight</a></div>
+      <div class="fc"><span class="label">Editions</span><span class="v">Signed &amp; numbered archival pigment prints</span></div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-tag">Grace<i class="dot">·</i>Gesture<i class="dot">·</i>Presence<i class="dot">·</i>Light</span>
+      <span class="copy">All artworks and images © Alice Motte-Muñoz. All rights reserved.</span>
+      <a class="top" href="#top">Top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var doc=document.documentElement;
+  doc.classList.add('js');
+  var motionOK=matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  /* Zurich clock */
+  function tick(){
+    var el=document.getElementById('clock');
+    if(!el) return;
+    try{
+      var t=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+      el.textContent='Zürich '+t;
+    }catch(e){ el.textContent='Zürich'; }
+  }
+  tick(); setInterval(tick,10000);
+
+  /* Scroll reveals */
+  var rvs=[].slice.call(document.querySelectorAll('.rv,.rv-soft'));
+  if('IntersectionObserver' in window && motionOK){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+    rvs.forEach(function(el){ io.observe(el); });
+  }else{
+    rvs.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* Index hover preview — damped follow.
+     Delegated to tbody: moving between rows swaps the image without any
+     hide/show churn, so no flicker at row boundaries; the preview hides
+     only on leaving the table. Placement is clamped below the header. */
+  var canHover=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var pv=document.getElementById('preview');
+  var tbody=document.querySelector('#idx tbody');
+  var hdr=document.querySelector('header.site');
+  if(pv && tbody && canHover){
+    var img=pv.querySelector('img'), tx=24, ty=120, x=24, y=120, shown=false, raf=null;
+    function topLimit(){ return (hdr ? hdr.offsetHeight : 64) + 14; }
+    function place(cx,cy){
+      var w=pv.offsetWidth||300, h=pv.offsetHeight||220;
+      tx=Math.min(cx+30, innerWidth-w-24);
+      ty=Math.min(Math.max(cy-h/2, topLimit()), innerHeight-h-18);
+      if(!motionOK){ x=tx; y=ty; pv.style.transform='translate('+x+'px,'+y+'px)'; }
+    }
+    function loop(){
+      x+=(tx-x)*0.14; y+=(ty-y)*0.14;
+      pv.style.transform='translate('+x+'px,'+y+'px)';
+      if(shown || Math.abs(tx-x)>0.35 || Math.abs(ty-y)>0.35){ raf=requestAnimationFrame(loop); } else { raf=null; }
+    }
+    tbody.addEventListener('mouseover',function(e){
+      var row=e.target && e.target.closest ? e.target.closest('tr[data-img]') : null;
+      if(!row || !tbody.contains(row)) return;
+      var s=row.getAttribute('data-img');
+      if(img.getAttribute('src')!==s) img.setAttribute('src',s);
+      place(e.clientX,e.clientY);
+      if(!shown){ x=tx; y=ty; pv.style.transform='translate('+x+'px,'+y+'px)'; }
+      shown=true; pv.classList.add('on');
+      if(motionOK && !raf) raf=requestAnimationFrame(loop);
+    });
+    tbody.addEventListener('mouseleave',function(){ shown=false; pv.classList.remove('on'); });
+    window.addEventListener('mousemove',function(e){ if(shown) place(e.clientX,e.clientY); },{passive:true});
+  }
+})();
+</script>
+</body>
+</html>
