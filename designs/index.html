@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice Motte-Muñoz — Design Directions</title>
+<link rel="stylesheet" href="edition-of-movements/assets/fonts/fonts.css">
+<style>
+  :root{
+    --paper:#f6f2e9; --ink:#2b2723; --soft:#6f6759; --line:rgba(43,39,35,.16);
+    --umber:#9e7c3c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'EB Garamond', Georgia, serif;
+    font-size:17px; line-height:1.55;
+    animation:arrive 1s ease both;
+  }
+  @keyframes arrive{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    body{animation:none}
+    .card img{transition:none!important}
+  }
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 40px}
+  header{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+    padding:34px 0 0;
+    font-family:Lato,sans-serif;font-size:10.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--soft);
+  }
+  .titleblock{padding:84px 0 56px}
+  .titleblock h1{
+    font-weight:400;font-size:clamp(30px,4.4vw,46px);letter-spacing:.01em;line-height:1.12;
+  }
+  .titleblock p{
+    margin-top:16px;max-width:56ch;color:var(--soft);font-size:18px;font-style:italic;
+  }
+  .cards{border-top:1px solid var(--line)}
+  .card{
+    display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:center;
+    padding:46px 0;border-bottom:1px solid var(--line);
+  }
+  .card .frame{
+    display:block;overflow:hidden;border:1px solid var(--line);background:#fff;
+    aspect-ratio:16/10;
+  }
+  .card img{
+    width:100%;height:100%;object-fit:cover;object-position:top;
+    display:block;filter:saturate(.97);
+    transition:transform 2.2s cubic-bezier(.19,1,.22,1);
+  }
+  .card:hover img{transform:scale(1.025)}
+  .k{
+    display:block;
+    font-family:Lato,sans-serif;font-size:10px;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--soft);
+  }
+  .k .rec{color:var(--umber)}
+  .card h2{font-weight:400;font-size:30px;margin:12px 0 10px;letter-spacing:.005em}
+  .card h2 a{
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:border-color .35s ease;
+  }
+  .card:hover h2 a{border-color:var(--umber)}
+  .desc{display:block;color:var(--soft);max-width:52ch}
+  .meta{
+    display:flex;gap:26px;align-items:baseline;
+    margin-top:20px;font-family:Lato,sans-serif;font-size:10.5px;
+    letter-spacing:.18em;text-transform:uppercase;
+  }
+  .meta a{text-decoration:none}
+  .go{color:var(--ink)}
+  .go:hover{color:var(--umber)}
+  .notes{
+    color:var(--soft);
+    border-bottom:1px solid var(--line);
+    transition:color .3s ease,border-color .3s ease;
+  }
+  .notes:hover{color:var(--umber);border-color:var(--umber)}
+  footer{
+    padding:30px 0 46px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-family:Lato,sans-serif;font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--soft);
+  }
+  @media (max-width:900px){
+    .wrap{padding:0 22px}
+    .card{grid-template-columns:1fr;gap:24px;padding:38px 0}
+    .titleblock{padding:60px 0 40px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span>Alice Motte-Muñoz · Website</span>
+    <span>v0.1 · Design baseline · August 2026</span>
+  </header>
+
+  <section class="titleblock">
+    <h1>Three design directions</h1>
+    <p>Each opens as a complete, working page — same content, three temperaments. Choose the one the site should become.</p>
+  </section>
+
+  <main class="cards">
+
+    <div class="card">
+      <a class="frame" href="edition-of-movements/index.html" aria-label="Open The Edition of Movements">
+        <img src="../previews/edition-of-movements.jpg" alt="Preview of The Edition of Movements — ivory title page with the four movements listed as a table of contents">
+      </a>
+      <div>
+        <span class="k">Direction I &nbsp;—&nbsp; <span class="rec">Recommended</span></span>
+        <h2><a href="edition-of-movements/index.html">The Edition of Movements</a></h2>
+        <span class="desc">A fine print edition that walks the book's four movements — Breath, Becoming, Thresholds, Light — with numbered plates, a living spine, and a dark room you pass through into colour.</span>
+        <div class="meta">
+          <a class="go" href="edition-of-movements/index.html">Open design ↗</a>
+          <a class="notes" href="edition-of-movements/DESIGN.md">Design notes</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <a class="frame" href="quiet-grid/index.html" aria-label="Open The Quiet Grid">
+        <img src="../previews/quiet-grid.jpg" alt="Preview of The Quiet Grid — 'Grace is not perfection.' in large type beside the feathered self-portrait">
+      </a>
+      <div>
+        <span class="k">Direction II</span>
+        <h2><a href="quiet-grid/index.html">The Quiet Grid</a></h2>
+        <span class="desc">Swiss typographic rigor on warm ivory — a quiet grid, confident display type, and a type-only index of the complete works with cursor previews.</span>
+        <div class="meta">
+          <a class="go" href="quiet-grid/index.html">Open design ↗</a>
+          <a class="notes" href="quiet-grid/DESIGN.md">Design notes</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <a class="frame" href="golden-seam/index.html" aria-label="Open The Golden Seam">
+        <img src="../previews/golden-seam.jpg" alt="Preview of The Golden Seam — the artist's name crossed by a fine gold kintsugi line">
+      </a>
+      <div>
+        <span class="k">Direction III</span>
+        <h2><a href="golden-seam/index.html">The Golden Seam</a></h2>
+        <span class="desc">Her kintsugi sentence made architecture: one matte-gold seam threads the whole site, fractures the layout as it passes, and ends as the underline of her email.</span>
+        <div class="meta">
+          <a class="go" href="golden-seam/index.html">Open design ↗</a>
+          <a class="notes" href="golden-seam/DESIGN.md">Design notes</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>All artworks and images © Alice Motte-Muñoz</span>
+    <span>Tagged v0.1-design-baseline</span>
+  </footer>
+
+</div>
+</body>
+</html>
