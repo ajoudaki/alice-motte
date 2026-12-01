@@ -5,7 +5,8 @@ Design explorations for the official website of Alice Motte-Muñoz
 
 ## Structure
 
-Open `index.html` at the repo root to browse and launch all three designs.
+The live homepage (`index.html`, served at alicemottemunoz.com) is The Golden Seam.
+Browse and launch all three designs from `designs/index.html`.
 
 Three finalist design directions live side by side on `main`:
 
