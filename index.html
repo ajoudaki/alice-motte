@@ -236,6 +236,15 @@ body.loaded #fx-name .fcopy.r{transform:translate(1.5px,3px)}
   transition:color .5s;
 }
 .email:hover{color:var(--gold-ink)}
+.cform{margin-top:2.4em;display:grid;gap:1.1em;max-width:30em}
+.cf .caps{display:block;margin-bottom:.45em}
+.cf input,.cf textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--hair);padding:.35em 0;border-radius:0;resize:vertical}
+.cf input:focus,.cf textarea:focus{outline:none;border-bottom-color:var(--gold)}
+.cf-send{justify-self:start;font:inherit;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:.6em 1.6em;cursor:pointer;transition:color .4s,border-color .4s}
+.cf-send:hover{color:var(--gold-ink);border-color:var(--gold-ink)}
+.cf-send:disabled{opacity:.5;cursor:wait}
+.cf-status{font-size:15px;color:var(--ink2);min-height:1.4em}
+
 .avail{margin-top:1.7em;font-size:15px;color:var(--ink2);max-width:38ch;line-height:1.6}
 .becoming{
   margin-top:2.4em;font-style:italic;font-size:16.5px;color:var(--ink);
@@ -617,7 +626,25 @@ html.js .rv.on{opacity:1;transform:none}
     </div>
     <div class="cell c-block rv" style="--c:9/13;--d:120">
       <span class="caps">Zurich, Switzerland</span>
-      <a class="email" id="email" href="#contact" data-m="studio|alicemottemunoz.com">studio [at] alicemottemunoz.com</a><script>document.querySelectorAll('a[data-m]').forEach(function(a){var p=a.getAttribute('data-m').split('|'),e=p[0]+'@'+p[1];a.href='mailto:'+e+(a.getAttribute('data-s')?'?subject='+a.getAttribute('data-s'):'');if(!a.hasAttribute('data-keep'))a.textContent=e;});</script>
+      <p class="email" id="email">Write to the studio</p>
+      <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="eca1457a-6c53-4346-9c85-5fdc6e9befe5">
+        <input type="hidden" name="subject" value="New enquiry from alicemottemunoz.com">
+        <input type="hidden" name="from_name" value="alicemottemunoz.com">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <label class="cf"><span class="caps">Name</span><input type="text" name="name" required autocomplete="name"></label>
+        <label class="cf"><span class="caps">Email</span><input type="email" name="email" required autocomplete="email"></label>
+        <label class="cf"><span class="caps">Message</span><textarea name="message" rows="5" required></textarea></label>
+        <button type="submit" class="cf-send">Send</button>
+        <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+      </form>
+      <script>
+      (function(){var f=document.getElementById('cform'),s=document.getElementById('cf-status');
+      f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;s.textContent='Sending…';
+      fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
+      .then(function(r){return r.json()}).then(function(j){if(j.success){f.reset();s.textContent='Thank you — your message has been sent.'}else{s.textContent='Sorry, the message could not be sent. Please try again.'}})
+      .catch(function(){s.textContent='Sorry, the message could not be sent. Please try again.'}).then(function(){b.disabled=false})});})();
+      </script>
       <p class="avail">Full catalogue details, dimensions, edition information and availability are available on request.</p>
       <p class="becoming">“Becoming is not an arrival. It is a practice of attention.”</p>
     </div>
