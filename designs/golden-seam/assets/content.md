@@ -46,7 +46,7 @@ The book's arc mirrors her range: black-and-white photography → vivid colour w
 
 ## 6. Contact
 
-Zurich, Switzerland · alicemottemunoz@gmail.com · Instagram @alicemottemunozart · The Wick Spotlight profile: https://thewickculture.com/spotlight-alice-motte-munoz/ · Copyright line: "All artworks and images © Alice Motte-Muñoz. All rights reserved."
+Zurich, Switzerland · studio [at] alicemottemunoz.com · Instagram @alicemottemunozart · The Wick Spotlight profile: https://thewickculture.com/spotlight-alice-motte-munoz/ · Copyright line: "All artworks and images © Alice Motte-Muñoz. All rights reserved."
 
 ## 7. Works catalog — assets/img/ (29 images)
 
