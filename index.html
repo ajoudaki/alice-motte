@@ -50,7 +50,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- top nav (static — it scrolls away; the seam map stays) ---------- */
 .top{
-  display:flex; justify-content:flex-end; gap:2.6em;
+  display:flex; justify-content:flex-end; gap:0; flex-wrap:wrap; align-items:center;
   padding:30px var(--pad) 0;
 }
 .top a{
@@ -59,6 +59,12 @@ a{color:inherit;text-decoration:none}
   transition:color .4s;
 }
 .top a:hover{color:var(--ink)}
+.top a+a::before{content:'•';display:inline-block;margin:0 1.4em 0 1.1em;color:var(--gold-ink);letter-spacing:0;pointer-events:none}
+/* desktop: keep plates within the screen height */
+@media (min-width:821px){
+  .imgcell img{max-height:70vh;width:auto}
+  .imgcell:has(+ .plate-cap) img{margin-left:auto}
+}
 
 /* ---------- seam map: a miniature seam at the right edge.
      Four stations, persistent numerals + persistent vertical labels;
@@ -346,7 +352,7 @@ html.js .rv.on{opacity:1;transform:none}
   <h1 class="name fracture" id="fx-name" data-crack=".56 .567 .553 .564 .56" data-gap="1.5">
     <span class="fr-inner">Alice<br>Motte&#8209;Muñoz</span>
   </h1>
-  <p class="idline caps">French-Filipina artist · Zurich — photography, drawing,<br>watercolour, wax, printmaking, folded paper</p>
+  <p class="idline caps">French-Filipina artist · Zurich — photography, drawing,<br>watercolour, wax, printmaking, folded paper, urushi (Japanese lacquer)</p>
   <p class="sig">“I treat my scars as golden seams, employing a&nbsp;kintsugi&nbsp;ethos.”</p>
 
   <figure class="hero-lower g">
@@ -613,7 +619,7 @@ html.js .rv.on{opacity:1;transform:none}
         <div class="h-row"><span class="yr">2021</span><span class="what"><em>Highly commended</em>, <span class="d">Ruth Borchard Self-Portrait Prize, UK</span></span></div>
         <div class="h-row"><span class="yr">2020</span><span class="what"><em>Finalist</em>, <span class="d">Ingram Collection Prize, UK</span></span></div>
         <div class="h-row"><span class="yr">2020</span><span class="what"><em>Shortlisted</em>, <span class="d">Derwent Art Prize, UK</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what"><em>First Prize</em>, <span class="d">Trinity Buoy Wharf Drawing Prize, UK</span><span class="sub">Selected from 1,801 submissions</span></span></div>
+        <div class="h-row"><span class="yr">2019</span><span class="what"><em>First Prize</em>, <span class="d">Trinity Buoy Wharf Drawing Prize, UK</span><span class="sub">By unanimous vote of the jury · selected from 1,801 submissions</span></span></div>
       </div>
       <span class="caps sub-label">Collections &amp; commissions</span>
       <div class="h-rows">
@@ -647,12 +653,12 @@ html.js .rv.on{opacity:1;transform:none}
       </div>
       <span class="caps sub-label">Talks &amp; curatorial</span>
       <div class="h-rows">
-        <div class="h-row"><span class="yr">2022</span><span class="what">Curatorial text, <em>Notes of a Journey</em>, <span class="d">Galeria Presença, Porto</span></span></div>
-        <div class="h-row"><span class="yr">2021</span><span class="what">Presentation, Research Biennale, <span class="d">Royal College of Art</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what">Live lecture and drawing session, <span class="d">RCA Drawing — 110+ attendees</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what">Talks and symposium, <em>Inside and Outside the Box</em>, <span class="d">Royal College of Art × Design Museum</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what">Panellist, <em>2B or Not 2B: Why Draw?</em>, <span class="d">Messum’s Wiltshire</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what">Presentation, <span class="d">The Photographers’ Gallery, London</span></span></div>
+        <div class="h-row"><span class="yr">2022</span><span class="what">Curatorial text, <em>Notes of a Journey</em>, <span class="d">Galeria Presença, Porto, Portugal</span></span></div>
+        <div class="h-row"><span class="yr">2021</span><span class="what">Presentation, Research Biennale, <span class="d">Royal College of Art, London, UK</span></span></div>
+        <div class="h-row"><span class="yr">2020</span><span class="what">Live lecture and drawing session, <span class="d">RCA Drawing, London, UK — 110+ attendees</span></span></div>
+        <div class="h-row"><span class="yr">2020</span><span class="what">Talks and symposium, <em>Inside and Outside the Box</em>, <span class="d">Royal College of Art × Design Museum, London, UK</span></span></div>
+        <div class="h-row"><span class="yr">2019</span><span class="what">Panellist, <em>2B or Not 2B: Why Draw?</em>, <span class="d">Messum’s Wiltshire, UK</span></span></div>
+        <div class="h-row"><span class="yr">2019</span><span class="what">Presentation, <span class="d">The Photographers’ Gallery, London, UK</span></span></div>
       </div>
       <span class="caps sub-label">Publications</span>
       <div class="h-rows">
@@ -677,7 +683,7 @@ html.js .rv.on{opacity:1;transform:none}
         <div class="h-row"><span class="yr">2020</span><span class="what"><em>Shortlisted</em>, <span class="d">Derwent Art Prize, UK</span></span></div>
         <div class="h-row"><span class="yr">2020</span><span class="what"><em>Highly Commended</em>, <span class="d">V.A.O. Art Prize, UK</span></span></div>
         <div class="h-row"><span class="yr">2019</span><span class="what"><em>Finalist</em>, <span class="d">ING Discerning Eye Prize, UK</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what"><em>First Prize</em>, <span class="d">Trinity Buoy Wharf Drawing Prize, UK — unanimous jury vote</span></span></div>
+        <div class="h-row"><span class="yr">2019</span><span class="what"><em>First Prize</em>, <span class="d">Trinity Buoy Wharf Drawing Prize, UK — by unanimous vote of the jury</span></span></div>
         <div class="h-row"><span class="yr">2005</span><span class="what"><em>Scholarship</em>, <span class="d">British Museum, London</span></span></div>
       </div>
       <span class="caps sub-label">Selected exhibitions</span>
