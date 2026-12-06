@@ -939,9 +939,10 @@ function buildSeam(){
         if(cosA<0.94){                       /* turns by more than ~20° */
           var o=2.5+rr()*3.5;                /* overshoot past the corner */
           cs.push({x:q.x+dx/L*o,y:q.y+dy/L*o,lin:true});
-          strokes.push(cs);
+          /* stay ONE continuous path so the line draws with the scroll:
+             the pen comes back and sets off again just beside the corner */
           var vx=ex/M,vy=ey/M,b=1+rr()*2.2,side=(rr()-.5)*2.4;
-          cs=[{x:q.x-vx*b-vy*side,y:q.y-vy*b+vx*side,lin:true}];
+          cs.push({x:q.x-vx*b-vy*side,y:q.y-vy*b+vx*side,lin:true});
         }
       }
     }
@@ -955,8 +956,8 @@ function buildSeam(){
     d.push('M'+f(S[0].x)+' '+f(S[0].y));
     for(var j=1;j<S.length;j++){
       var A=S[j-1],B=S[j];
-      if(B.lin||A.lin&&j===1&&S.length<3){d.push('L'+f(B.x)+' '+f(B.y));continue}
-      var A0=S[j-2]||A,B1=S[j+1]||B;
+      if(B.lin){d.push('L'+f(B.x)+' '+f(B.y));continue}
+      var A0=A.lin?A:(S[j-2]||A),B1=S[j+1]||B;
       d.push('C'+f(A.x+(B.x-A0.x)/6)+' '+f(A.y+(B.y-A0.y)/6)+' '+
                  f(B.x-(B1.x-A.x)/6)+' '+f(B.y-(B1.y-A.y)/6)+' '+f(B.x)+' '+f(B.y));
     }
@@ -984,7 +985,6 @@ function buildSeam(){
   pathLen=main.getTotalLength();
   if(reduced){main.style.strokeDasharray='none';main.style.strokeDashoffset=0}
   else{
-    main.setAttribute('pathLength',pathLen);
     main.style.strokeDasharray=pathLen+' '+pathLen;
     cur=old?cur/old*pathLen:0;
     main.style.strokeDashoffset=pathLen-cur;
@@ -1033,10 +1033,10 @@ function step(){
   main.style.strokeDashoffset=Math.max(0,pathLen-cur);
   for(var i=0;i<2;i++){
     var bp=i?b2:b1;
-    if(branchLen[i]&&cur>=lenAtY(branchAt[i])+20){bp.style.strokeDashoffset=0}
+    if(branchLen[i]){bp.style.strokeDashoffset=(cur>=lenAtY(branchAt[i])+20)?0:branchLen[i]}
   }
   nodes.forEach(function(nd){
-    if(!nd.on&&cur>=nd.at+16){nd.on=true;nd.el.classList.add('on')}
+    var on=cur>=nd.at+16;if(on!==nd.on){nd.on=on;nd.el.classList.toggle('on',on)}
   });
   if(cur!==tgt){requestAnimationFrame(step)}else{running=false}
 }
