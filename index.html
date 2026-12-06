@@ -914,12 +914,15 @@ function buildSeam(){
       d.push('L'+q.x.toFixed(1)+' '+q.y.toFixed(1));
     }else{
       var ux=dx/L,uy=dy/L,px=-uy,py=ux;
-      var a1=Math.min(2.3,L*.025),a2=a1*.45;
-      var f1=1+rr()*1.4,f2=2.5+rr()*1.8,ph1=rr()*6.28,ph2=rr()*6.28;
+      var a1=Math.min(3.1,L*.025),a2=a1*.45;
+      /* waves scale with length, so long runs keep a hand-drawn waver */
+      var cyc=Math.max(1,L/420);
+      var f1=(1+rr()*1.4)*cyc,f2=(2.5+rr()*1.8)*cyc,ph1=rr()*6.28,ph2=rr()*6.28;
       for(var k=1;k<=n;k++){
         var t=k/n;
         var env=Math.pow(Math.sin(Math.PI*t),.8);
-        var off=(k===n)?0:env*(a1*Math.sin(6.28*f1*t+ph1)+a2*Math.sin(6.28*f2*t+ph2));
+        var tremor=(rr()-.5)*0.9; /* faint pencil tremor */
+        var off=(k===n)?0:env*(a1*Math.sin(6.28*f1*t+ph1)+a2*Math.sin(6.28*f2*t+ph2)+tremor);
         d.push('L'+(p.x+dx*t+px*off).toFixed(1)+' '+(p.y+dy*t+py*off).toFixed(1));
       }
     }
