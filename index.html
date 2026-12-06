@@ -872,7 +872,7 @@ function buildSeam(){
       var el=$(wp.crack); if(!el)return;
       var rc=el.getBoundingClientRect();
       var local=crackPoints(el);
-      local.forEach(function(p){pts.push({x:rc.left+p.x, y:rc.top+sy+p.y, exact:true})});
+      local.forEach(function(p){pts.push({x:rc.left+p.x, y:rc.top+sy+p.y, exact:true, crack:true})});
       branchPts[0]=pts[pts.length-1];
       return;
     }
@@ -903,30 +903,64 @@ function buildSeam(){
   /* lead the path in from the very top of the page */
   if(pts.length){pts.unshift({x:pts[0].x,y:0,exact:true})}
 
-  /* build with waver */
-  var rr=mulberry(20260811); var d=['M'+pts[0].x.toFixed(1)+' '+pts[0].y.toFixed(1)];
+  /* build like a hand drawing: gently curved strokes; at real corners the pen
+     lifts — the first stroke runs a little past, the next starts just short */
+  var rr=mulberry(20260811);
+  var strokes=[], cs=[{x:pts[0].x,y:pts[0].y,lin:true}];
   for(var i=1;i<pts.length;i++){
     var p=pts[i-1],q=pts[i];
     var dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy);
     if(L<1)continue;
     var n=Math.max(1,Math.round(L/26));
-    if(n===1||(p.exact&&q.exact&&L<200)){
-      d.push('L'+q.x.toFixed(1)+' '+q.y.toFixed(1));
+    var straight=(n===1||(p.exact&&q.exact&&L<200));
+    if(straight){
+      cs.push({x:q.x,y:q.y,lin:true});
     }else{
       var ux=dx/L,uy=dy/L,px=-uy,py=ux;
       var a1=Math.min(3.1,L*.025),a2=a1*.45;
       /* waves scale with length, so long runs keep a hand-drawn waver */
       var cyc=Math.max(1,L/420);
+      if(p.exact&&q.exact){a1*=.45;a2*=.45;cyc=1} /* deliberate rules (the underline) stay calm */
       var f1=(1+rr()*1.4)*cyc,f2=(2.5+rr()*1.8)*cyc,ph1=rr()*6.28,ph2=rr()*6.28;
       for(var k=1;k<=n;k++){
         var t=k/n;
         var env=Math.pow(Math.sin(Math.PI*t),.8);
         var tremor=(rr()-.5)*0.9; /* faint pencil tremor */
         var off=(k===n)?0:env*(a1*Math.sin(6.28*f1*t+ph1)+a2*Math.sin(6.28*f2*t+ph2)+tremor);
-        d.push('L'+(p.x+dx*t+px*off).toFixed(1)+' '+(p.y+dy*t+py*off).toFixed(1));
+        cs.push({x:p.x+dx*t+px*off,y:p.y+dy*t+py*off,lin:false});
+      }
+    }
+    /* corner at q? (never inside the fracture through the name) */
+    var r=pts[i+1];
+    if(r&&!q.crack&&!q.end){
+      var ex=r.x-q.x,ey=r.y-q.y,M=Math.hypot(ex,ey);
+      if(M>=1){
+        var cosA=(dx*ex+dy*ey)/(L*M);
+        if(cosA<0.94){                       /* turns by more than ~20° */
+          var o=2.5+rr()*3.5;                /* overshoot past the corner */
+          cs.push({x:q.x+dx/L*o,y:q.y+dy/L*o,lin:true});
+          strokes.push(cs);
+          var vx=ex/M,vy=ey/M,b=1+rr()*2.2,side=(rr()-.5)*2.4;
+          cs=[{x:q.x-vx*b-vy*side,y:q.y-vy*b+vx*side,lin:true}];
+        }
       }
     }
   }
+  strokes.push(cs);
+  /* each stroke: Catmull-Rom curves through wavering points, lines where exact */
+  var d=[];
+  function f(v){return v.toFixed(1)}
+  strokes.forEach(function(S){
+    if(!S.length)return;
+    d.push('M'+f(S[0].x)+' '+f(S[0].y));
+    for(var j=1;j<S.length;j++){
+      var A=S[j-1],B=S[j];
+      if(B.lin||A.lin&&j===1&&S.length<3){d.push('L'+f(B.x)+' '+f(B.y));continue}
+      var A0=S[j-2]||A,B1=S[j+1]||B;
+      d.push('C'+f(A.x+(B.x-A0.x)/6)+' '+f(A.y+(B.y-A0.y)/6)+' '+
+                 f(B.x-(B1.x-A.x)/6)+' '+f(B.y-(B1.y-A.y)/6)+' '+f(B.x)+' '+f(B.y));
+    }
+  });
   main.setAttribute('d',d.join(''));
 
   /* branches — two small offshoots, like a real crack */
@@ -950,6 +984,7 @@ function buildSeam(){
   pathLen=main.getTotalLength();
   if(reduced){main.style.strokeDasharray='none';main.style.strokeDashoffset=0}
   else{
+    main.setAttribute('pathLength',pathLen);
     main.style.strokeDasharray=pathLen+' '+pathLen;
     cur=old?cur/old*pathLen:0;
     main.style.strokeDashoffset=pathLen-cur;
