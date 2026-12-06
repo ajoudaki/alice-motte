@@ -937,12 +937,10 @@ function buildSeam(){
       if(M>=1){
         var cosA=(dx*ex+dy*ey)/(L*M);
         if(cosA<0.94){                       /* turns by more than ~20° */
-          var o=2.5+rr()*3.5;                /* overshoot past the corner */
-          cs.push({x:q.x+dx/L*o,y:q.y+dy/L*o,lin:true});
-          /* stay ONE continuous path so the line draws with the scroll:
-             the pen comes back and sets off again just beside the corner */
-          var vx=ex/M,vy=ey/M,b=1+rr()*2.2,side=(rr()-.5)*2.4;
-          cs.push({x:q.x-vx*b-vy*side,y:q.y-vy*b+vx*side,lin:true});
+          /* the stroke runs past the corner; the next one starts a little before it.
+             Both are retraced exactly, so it stays ONE path (draws with the scroll)
+             and never shows a double line */
+          var c=cs[cs.length-1];c.corner=true;c.over=7+rr()*15;c.back=3+rr()*9;
         }
       }
     }
@@ -956,10 +954,17 @@ function buildSeam(){
     d.push('M'+f(S[0].x)+' '+f(S[0].y));
     for(var j=1;j<S.length;j++){
       var A=S[j-1],B=S[j];
-      if(B.lin){d.push('L'+f(B.x)+' '+f(B.y));continue}
-      var A0=A.lin?A:(S[j-2]||A),B1=S[j+1]||B;
+      if(B.lin){d.push('L'+f(B.x)+' '+f(B.y))}else{
+      var A0=(A.lin||A.corner)?A:(S[j-2]||A),B1=B.corner?B:(S[j+1]||B);
       d.push('C'+f(A.x+(B.x-A0.x)/6)+' '+f(A.y+(B.y-A0.y)/6)+' '+
                  f(B.x-(B1.x-A.x)/6)+' '+f(B.y-(B1.y-A.y)/6)+' '+f(B.x)+' '+f(B.y));
+      }
+      if(B.corner&&S[j+1]){
+        var ix=B.x-A.x,iy=B.y-A.y,il=Math.hypot(ix,iy)||1;
+        var N=S[j+1],ox=N.x-B.x,oy=N.y-B.y,ol=Math.hypot(ox,oy)||1;
+        d.push('L'+f(B.x+ix/il*B.over)+' '+f(B.y+iy/il*B.over)+'L'+f(B.x)+' '+f(B.y)+
+               'L'+f(B.x-ox/ol*B.back)+' '+f(B.y-oy/ol*B.back)+'L'+f(B.x)+' '+f(B.y));
+      }
     }
   });
   main.setAttribute('d',d.join(''));
@@ -997,6 +1002,7 @@ function buildSeam(){
   }
   /* repair nodes: short thickened overlays extracted from the main path */
   nodes.forEach(function(nd){if(nd.el)nd.el.remove()});
+  nodeYs=[]; /* the thick marks are gone: just the drawn line */
   nodes=nodeYs.map(function(nd){
     var Lc=lenAtY(nd.y);
     var seg=[];
