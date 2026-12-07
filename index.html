@@ -215,6 +215,26 @@ body.loaded #fx-name .fcopy.r{transform:translate(1.5px,3px)}
 
 /* ---------- about / recognition ---------- */
 .about{padding-top:22vh}
+/* ---------- works index on the homepage: one card per movement ---------- */
+.mv-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8vw;margin-top:8vh;position:relative;z-index:8}
+.mv-card{display:block;color:var(--ink)}
+.mv-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:opacity .4s}
+.mv-card:hover img{opacity:.86}
+.mv-card .k{display:block;margin-top:1.3em;color:var(--gold-ink);font-weight:600}
+.mv-card h3{font:inherit;font-weight:600;font-size:clamp(25px,2.3vw,34px);line-height:1.15;margin-top:.25em}
+.mv-card p{font-size:16px;line-height:1.5;color:var(--ink2);margin-top:.5em}
+.mv-card .go{display:block;margin-top:1.1em;font-family:'Lato',sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase}
+.mv-card:hover .go{color:var(--gold-ink)}
+/* ---------- a movement's own page ---------- */
+.pagehead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1em 2em;margin-top:9vh}
+.pagehead a,.pager a{font-family:'Lato',sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);transition:color .4s}
+.pagehead a:hover,.pager a:hover{color:var(--gold-ink)}
+.mv-tabs{display:flex;flex-wrap:wrap;gap:.6em 2.2em}
+.mv-tabs a[aria-current]{color:var(--ink);border-bottom:2px solid var(--gold);padding-bottom:.35em}
+.pagehead+.sect{margin-top:6vh}
+.pager{display:flex;justify-content:space-between;gap:2em;margin-top:16vh;padding-top:1.4em;border-top:1px solid var(--hair);position:relative;z-index:8}
+.pager a{color:var(--ink)}
+@media (max-width:820px){.mv-cards{grid-template-columns:repeat(2,1fr);gap:8vw 4vw}.mv-tabs{gap:.6em 1.4em}.pagehead a,.pager a{font-size:11px;letter-spacing:.14em}}
 /* ---------- section headings: a clear break between parts ---------- */
 .sect{margin-top:20vh}
 .sect-in{border-top:2px solid var(--ink);padding-top:1.25em;display:flex;align-items:baseline;gap:1.4em}
@@ -361,13 +381,6 @@ html.js .rv.on{opacity:1;transform:none}
   </nav>
 </header>
 
-<nav class="map" aria-label="Movements">
-  <span class="rail" aria-hidden="true"><span class="fill" id="railfill"></span></span>
-  <a href="#works" data-sec="sec-breath"><span class="rn" aria-hidden="true">I</span><span class="lbl">Breath</span></a>
-  <a href="#sec-becoming" data-sec="sec-becoming"><span class="rn" aria-hidden="true">II</span><span class="lbl">Becoming</span></a>
-  <a href="#sec-thresholds" data-sec="sec-thresholds"><span class="rn" aria-hidden="true">III</span><span class="lbl">Thresholds</span></a>
-  <a href="#sec-light" data-sec="sec-light"><span class="rn" aria-hidden="true">IV</span><span class="lbl">Light</span></a>
-</nav>
 
 <main>
 
@@ -528,334 +541,14 @@ html.js .rv.on{opacity:1;transform:none}
 
 <div class="wrap"><div class="thread rv">
   <p>Many media, one thread. Whether in a photograph, a drawing or a print, the work looks for beauty through imperfection and repair, and for grace in the gesture that follows.</p>
-  <ol>
-    <li><a href="#works">I&nbsp;&nbsp;Breath</a><span>Attention. Photographs and portraits.</span></li>
-    <li><a href="#sec-becoming">II&nbsp;&nbsp;Becoming</a><span>Gesture. Figures on paper.</span></li>
-    <li><a href="#sec-thresholds">III&nbsp;&nbsp;Thresholds</a><span>Passage. Photographs and forms.</span></li>
-    <li><a href="#sec-light">IV&nbsp;&nbsp;Light</a><span>Release. Monotypes and prints.</span></li>
-  </ol>
 </div></div>
 
-<!-- ================= I · BREATH ================= -->
-<section class="movement wrap" id="works">
-  <span id="sec-breath"></span>
-  <div class="g" style="align-items:start">
-    <div class="cell rv" style="--c:2/7">
-      <p class="caps mv-label"><span class="rn">I</span>&nbsp;&nbsp;Breath</p>
-      <p class="aph">Before transformation, there is attention.</p>
-    </div>
-  </div>
-
-  <figure class="work g rv" id="w02">
-    <div class="cell imgcell" style="--c:2/7">
-      <img src="designs/golden-seam/assets/img/photo-maternal-sleep.jpg" width="1936" height="1936" loading="lazy" decoding="async"
-           alt="Black-and-white photograph of a sleeping figure wrapped in pale bedding">
-    </div>
-    <figcaption class="cell plate-cap" style="--c:8/11">
-      <span class="no">02</span>
-      <span class="ti">Maternal Sleep</span>
-      <span class="meta">Archival pigment print</span>
-    </figcaption>
-  </figure>
-
-  <figure class="work g rv" id="w03">
-    <figcaption class="cell plate-cap cap-r" style="--c:5/7">
-      <span class="no">03</span>
-      <span class="ti">Afternoon Light</span>
-      <span class="meta">Archival pigment print</span>
-    </figcaption>
-    <div class="cell imgcell" style="--c:8/13">
-      <img src="designs/golden-seam/assets/img/photo-afternoon-light-interior.jpg" width="2048" height="1536" loading="lazy" decoding="async"
-           alt="Black-and-white interior with reclining figures on a bed in afternoon light">
-    </div>
-  </figure>
-
-  <figure class="work g rv" id="w04">
-    <div class="cell imgcell" style="--c:3/6">
-      <img src="designs/golden-seam/assets/img/photo-mother-and-child.jpg" width="1316" height="2048" loading="lazy" decoding="async"
-           alt="Black-and-white photograph of a child held on an adult’s lap amid patterned clothing">
-    </div>
-    <figcaption class="cell plate-cap" style="--c:7/10">
-      <span class="no">04</span>
-      <span class="ti">Mother and Child</span>
-      <span class="meta">Archival pigment print</span>
-    </figcaption>
-  </figure>
-
-  <figure class="work series rv" id="s-portraits" style="--n:3">
-    <figcaption class="plate-cap">
-      <span class="no">Series</span>
-      <span class="ti">Portraits</span>
-    </figcaption>
-    <div class="series-grid">
-      <img src="designs/golden-seam/assets/img/series/portraits-charcoal-hat.jpg" width="814" height="1100" loading="lazy" decoding="async" alt="Charcoal portrait of a figure in a hat">
-      <img src="designs/golden-seam/assets/img/series/portraits-photo-close.jpg" width="595" height="1100" loading="lazy" decoding="async" alt="Black and white portrait photograph, close view">
-      <img src="designs/golden-seam/assets/img/series/portraits-photo-light.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="High-key black and white portrait photograph">
-    </div>
-  </figure>
-</section>
-
-<!-- ================= II · BECOMING ================= -->
-<section class="movement wrap" id="sec-becoming">
-  <div class="g" style="align-items:start">
-    <div class="cell rv" style="--c:8/13">
-      <p class="caps mv-label"><span class="rn">II</span>&nbsp;&nbsp;Becoming</p>
-      <p class="aph">Gesture is a form of arrival.</p>
-    </div>
-  </div>
-
-  <figure class="work g rv" id="w05">
-    <figcaption class="cell plate-cap cap-r" style="--c:5/7">
-      <span class="no">05</span>
-      <span class="ti">Reverie</span>, 2019
-      <span class="meta">Graphite on paper</span>
-    </figcaption>
-    <div class="cell imgcell" style="--c:8/13">
-      <img src="designs/golden-seam/assets/img/drawing-reverie.jpg" width="1600" height="1138" loading="lazy" decoding="async"
-           alt="Graphite portrait of a woman in profile">
-    </div>
-  </figure>
-
-  <figure class="work g rv" id="w06">
-    <div class="cell imgcell" style="--c:2/8">
-      <img src="designs/golden-seam/assets/img/drawing-gestural-figures.jpg" width="2047" height="1421" loading="lazy" decoding="async"
-           alt="Group of small gestural black figures in varied movement">
-    </div>
-    <figcaption class="cell plate-cap" style="--c:9/12">
-      <span class="no">06</span>
-      <span class="ti">Orchestra of Gesture</span>
-      <span class="meta">Graphite on paper</span>
-    </figcaption>
-  </figure>
-
-  <figure class="work g rv" id="w07">
-    <figcaption class="cell plate-cap cap-r" style="--c:2/5">
-      <span class="no">07</span>
-      <span class="ti">Still Becoming</span>
-      <span class="meta">Work on paper</span>
-    </figcaption>
-    <div class="cell imgcell" style="--c:6/11">
-      <img src="designs/golden-seam/assets/img/paper-still-becoming-blue.jpg" width="2048" height="1536" loading="lazy" decoding="async"
-           alt="Blue gestural human form with splashes and fine lines">
-    </div>
-  </figure>
-
-  <figure class="work series rv" id="s-ink" style="--n:3">
-    <figcaption class="plate-cap">
-      <span class="no">Series</span>
-      <span class="ti">Figures</span>
-    </figcaption>
-    <div class="series-grid">
-      <img src="designs/golden-seam/assets/img/series/ink-teal-ink.jpg" width="782" height="1100" loading="lazy" decoding="async" alt="Figure in teal ink with sweeping circular sleeves">
-      <img src="designs/golden-seam/assets/img/series/ink-black-ink.jpg" width="791" height="1100" loading="lazy" decoding="async" alt="Figure in black ink with sweeping circular sleeves">
-      <img src="designs/golden-seam/assets/img/series/ink-black-ink-2.jpg" width="760" height="1100" loading="lazy" decoding="async" alt="Figure in black ink, second version">
-      <img src="designs/golden-seam/assets/img/series/ink-charcoal-back.jpg" width="873" height="1100" loading="lazy" decoding="async" alt="Charcoal figure seen from behind">
-      <img src="designs/golden-seam/assets/img/series/ink-charcoal-reach.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="Charcoal figure reaching upward">
-      <img src="designs/golden-seam/assets/img/series/ink-charcoal-turn.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="Charcoal figure turning">
-    </div>
-  </figure>
-
-  <figure class="work series rv" id="s-colour" style="--n:3">
-    <figcaption class="plate-cap">
-      <span class="no">Series</span>
-      <span class="ti">Figures in colour</span>
-    </figcaption>
-    <div class="series-grid">
-      <img src="designs/golden-seam/assets/img/series/colour-green-collar.jpg" width="747" height="1100" loading="lazy" decoding="async" alt="Figure in ink and green watercolour on pink">
-      <img src="designs/golden-seam/assets/img/series/colour-violet-ochre.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="Figure in violet and ochre watercolour">
-      <img src="designs/golden-seam/assets/img/series/colour-violet-ochre-2.jpg" width="738" height="1100" loading="lazy" decoding="async" alt="Figure in violet, blue and ochre watercolour">
-      <img src="designs/golden-seam/assets/img/series/colour-red-black.jpg" width="869" height="1100" loading="lazy" decoding="async" alt="Figure in red and black with a bow tie">
-      <img src="designs/golden-seam/assets/img/series/colour-blue-on-red.jpg" width="764" height="1100" loading="lazy" decoding="async" alt="Blue figure on a red ground">
-      <img src="designs/golden-seam/assets/img/series/colour-orange.jpg" width="1100" height="817" loading="lazy" decoding="async" alt="Orange and yellow watercolour figure">
-    </div>
-  </figure>
-</section>
-
-<!-- ================= III · THRESHOLDS (dark passage) ================= -->
-<section class="movement band wrap" id="sec-thresholds">
-  <span class="step-top" aria-hidden="true"></span>
-  <span class="step-bot" aria-hidden="true"></span>
-  <div class="g" style="align-items:start">
-    <div class="cell rv" style="--c:8/13">
-      <p class="caps mv-label"><span class="rn">III</span>&nbsp;&nbsp;Thresholds</p>
-      <p class="aph">The threshold is not a border. It is a place where perception is remade.</p>
-    </div>
-  </div>
-
-  <figure class="work g rv" id="w08">
-    <div class="cell imgcell" style="--c:2/8">
-      <img src="designs/golden-seam/assets/img/photo-dignity.jpg" width="2048" height="2018" loading="lazy" decoding="async"
-           alt="High-contrast black-and-white seated figure in profile with a doubled silhouette">
-    </div>
-    <figcaption class="cell plate-cap cap-shear" style="--c:9/12">
-      <span class="no">08</span>
-      <span class="ti">Dignity</span>, 2020
-      <span class="meta">Archival pigment print</span>
-    </figcaption>
-  </figure>
-
-  <figure class="work g rv" id="w09">
-    <figcaption class="cell plate-cap cap-r" style="--c:6/8">
-      <span class="no">09</span>
-      <span class="ti">Passing</span>
-      <span class="meta">Archival pigment print</span>
-    </figcaption>
-    <div class="cell imgcell" style="--c:9/12">
-      <img src="designs/golden-seam/assets/img/photo-passing.jpg" width="1536" height="2048" loading="lazy" decoding="async"
-           alt="Blurred black-and-white masked passer-by in motion">
-    </div>
-  </figure>
-
-  <figure class="work g rv" id="w10">
-    <figcaption class="cell plate-cap cap-r" style="--c:2/4">
-      <span class="no">10</span>
-      <span class="ti">Suspended Figures</span>
-      <span class="meta">Archival pigment print</span>
-    </figcaption>
-    <div class="cell imgcell" style="--c:6/12">
-      <img src="designs/golden-seam/assets/img/photo-suspended-figures.jpg" width="2048" height="1536" loading="lazy" decoding="async"
-           alt="Dark sculptural human forms suspended against a gridded gallery ceiling">
-    </div>
-  </figure>
-
-  <figure class="work series rv" id="s-street" style="--n:3">
-    <figcaption class="plate-cap">
-      <span class="no">Series</span>
-      <span class="ti">Photographs</span>
-    </figcaption>
-    <div class="series-grid">
-      <img src="designs/golden-seam/assets/img/series/street-street-1.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="Street photograph with passers-by and a sculpture on the pavement">
-      <img src="designs/golden-seam/assets/img/series/street-street-2.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="Street photograph of a small sculpture on the pavement">
-      <img src="designs/golden-seam/assets/img/series/street-headdress.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="Black and white photograph, eyes beneath a feathered headdress">
-    </div>
-  </figure>
-
-  <figure class="work series rv" id="s-forms" style="--n:4">
-    <figcaption class="plate-cap">
-      <span class="no">Series</span>
-      <span class="ti">Forms</span>
-    </figcaption>
-    <div class="series-grid">
-      <img src="designs/golden-seam/assets/img/series/forms-violet.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="Poured form in dark violet">
-      <img src="designs/golden-seam/assets/img/series/forms-red.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="Poured form in red">
-      <img src="designs/golden-seam/assets/img/series/forms-red-stroke.jpg" width="1100" height="792" loading="lazy" decoding="async" alt="Single red brushstroke">
-      <img src="designs/golden-seam/assets/img/series/forms-pair.jpg" width="1100" height="953" loading="lazy" decoding="async" alt="Two mirrored orange forms">
-    </div>
-  </figure>
-
-  <!-- a beat of near-dark: the seam carries one small repaired moment -->
-  <div class="interlude g rv" id="interlude">
-    <div class="cell" style="--c:6/12">
-      <span class="caps">On leaving the threshold</span>
-      <p class="aph">Orientation changes when certainty gives&nbsp;way.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= IV · LIGHT ================= -->
-<section class="movement wrap after-band" id="sec-light">
-  <div class="g" style="align-items:start">
-    <div class="cell rv" style="--c:8/13">
-      <p class="caps mv-label"><span class="rn">IV</span>&nbsp;&nbsp;Light</p>
-      <p class="aph">“Light is not an escape from difficulty; it is something discovered through it.”</p>
-    </div>
-  </div>
-
-  <figure class="work g rv" id="w11">
-    <figcaption class="cell plate-cap cap-r" style="--c:5/7">
-      <span class="no">11</span>
-      <span class="ti">Rising</span>
-      <span class="meta">Work on paper</span>
-    </figcaption>
-    <div class="cell imgcell" style="--c:8/12">
-      <img src="designs/golden-seam/assets/img/paper-rising-red-figure.jpg" width="1536" height="2048" loading="lazy" decoding="async"
-           alt="Vivid red gestural figure on pale ground">
-    </div>
-  </figure>
-
-  <figure class="work g rv" id="w12">
-    <div class="cell imgcell" style="--c:2/7">
-      <img src="designs/golden-seam/assets/img/paper-emergence-teal-monotype.jpg" width="2048" height="2048" loading="lazy" decoding="async"
-           alt="Teal and black abstract monotype with mirrored rounded forms">
-    </div>
-    <figcaption class="cell plate-cap" style="--c:8/11">
-      <span class="no">12</span>
-      <span class="ti">Emergence</span>
-      <span class="meta">Monotype</span>
-    </figcaption>
-  </figure>
-
-  <figure class="work series rv" id="s-teal" style="--n:3">
-    <figcaption class="plate-cap">
-      <span class="no">Series</span>
-      <span class="ti">Monotypes</span>
-    </figcaption>
-    <div class="series-grid">
-      <img src="designs/golden-seam/assets/img/series/teal-one.jpg" width="1100" height="1100" loading="lazy" decoding="async" alt="Teal monotype">
-      <img src="designs/golden-seam/assets/img/series/teal-detail.jpg" width="1100" height="1100" loading="lazy" decoding="async" alt="Detail of a teal monotype">
-      <img src="designs/golden-seam/assets/img/series/teal-three.jpg" width="1100" height="1100" loading="lazy" decoding="async" alt="Teal monotype with tall dark forms">
-    </div>
-  </figure>
-
-  <figure class="work g rv" id="w13">
-    <figcaption class="cell plate-cap cap-r" style="--c:5/7">
-      <span class="no">13</span>
-      <span class="ti">Untitled</span>
-      <span class="meta">Watercolour</span>
-    </figcaption>
-    <div class="cell imgcell" style="--c:8/13">
-      <img src="designs/golden-seam/assets/img/paper-fragmented-watercolour.jpg" width="1536" height="1104" loading="lazy" decoding="async"
-           alt="Colourful fragmented composition in red, blue, violet and gold">
-    </div>
-  </figure>
-
-  <figure class="work g rv" id="w14">
-    <div class="cell imgcell" style="--c:3/7">
-      <img src="designs/golden-seam/assets/img/paper-flight-study-red-monotype-vertical-cream.jpg" width="940" height="1253" loading="lazy" decoding="async"
-           alt="Elegant red monotype form suggesting flight">
-    </div>
-    <figcaption class="cell plate-cap" style="--c:8/11">
-      <span class="no">14</span>
-      <span class="ti">Flight Study</span>
-      <span class="meta">Monotype</span>
-    </figcaption>
-  </figure>
-
-  <figure class="work series rv" id="s-dancers" style="--n:4">
-    <figcaption class="plate-cap">
-      <span class="no">Series</span>
-      <span class="ti">Flaming Dancer</span>
-      <span class="meta">Monotypes, each unique · approx. 20 × 20 cm · 2020</span>
-    </figcaption>
-    <div class="series-grid">
-      <img src="designs/golden-seam/assets/img/series/dancers-pair.jpg" width="984" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
-      <img src="designs/golden-seam/assets/img/series/dancers-overlap.jpg" width="958" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
-      <img src="designs/golden-seam/assets/img/series/dancers-solid.jpg" width="996" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
-      <img src="designs/golden-seam/assets/img/series/dancers-spotted.jpg" width="962" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
-      <img src="designs/golden-seam/assets/img/series/dancers-mottled.jpg" width="985" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
-      <img src="designs/golden-seam/assets/img/series/dancers-figure.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
-      <img src="designs/golden-seam/assets/img/series/dancers-faint.jpg" width="950" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
-      <img src="designs/golden-seam/assets/img/series/dancers-layered.jpg" width="935" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
-    </div>
-  </figure>
-
-  <figure class="work series rv" id="s-prints" style="--n:4">
-    <figcaption class="plate-cap">
-      <span class="no">Series</span>
-      <span class="ti">Prints</span>
-    </figcaption>
-    <div class="series-grid">
-      <img src="designs/golden-seam/assets/img/series/prints-seated.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="Small orange etching of a seated figure">
-      <img src="designs/golden-seam/assets/img/series/prints-two-figures.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="Small orange print of two figures">
-      <img src="designs/golden-seam/assets/img/series/prints-pink.jpg" width="724" height="1100" loading="lazy" decoding="async" alt="Small pink print of a seated figure">
-      <img src="designs/golden-seam/assets/img/series/prints-green.jpg" width="825" height="1100" loading="lazy" decoding="async" alt="Small green relief print">
-    </div>
-  </figure>
-
-  <div class="g" style="margin-top:14vh">
-    <p class="cell aph rv" style="--c:8/13;font-size:clamp(19px,1.6vw,23px)">Not resolution, but an opening.</p>
-  </div>
-</section>
+<div class="wrap"><div class="mv-cards rv" id="mv-cards">
+  <a class="mv-card" href="breath.html"><img src="designs/golden-seam/assets/img/photo-maternal-sleep.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">I</span><h3>Breath</h3><p>Attention. Photographs and portraits.</p><span class="go">View 6 works →</span></a>
+  <a class="mv-card" href="becoming.html"><img src="designs/golden-seam/assets/img/series/ink-teal-ink.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">II</span><h3>Becoming</h3><p>Gesture. Figures on paper.</p><span class="go">View 15 works →</span></a>
+  <a class="mv-card" href="thresholds.html"><img src="designs/golden-seam/assets/img/photo-dignity.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">III</span><h3>Thresholds</h3><p>Passage. Photographs and forms.</p><span class="go">View 10 works →</span></a>
+  <a class="mv-card" href="light.html"><img src="designs/golden-seam/assets/img/series/dancers-solid.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">IV</span><h3>Light</h3><p>Release. Monotypes and prints.</p><span class="go">View 19 works →</span></a>
+</div></div>
 
 <div class="sect wrap" id="s-contact"><div class="sect-in"><span class="sect-no caps">05</span><h2 class="sect-t">Contact</h2></div></div>
 
@@ -997,6 +690,7 @@ var plan=[
   {el:'#w12', at:.5,  xf:.53,  xm:.028},
   {el:'#w13', at:.5,  xf:.525, xm:.028},
   {el:'#w14', at:.5,  xf:.53,  xm:.028},
+  {el:'#mv-cards', at:.5, xf:.5, xm:.5},
   {el:'#contact', at:.06, xf:.615, xm:.028, exact:true},
   {el:'#contact', at:.2,  xf:.615, xm:.028, node:true, exact:true},
   {email:true}
@@ -1242,7 +936,7 @@ function watch(){
     var top=r.top+scrollY;
     if(mid>=top)act=id;
   });
-  secs.forEach(function(id){links[id].classList.toggle('act',id===act)});
+  secs.forEach(function(id){if(links[id])links[id].classList.toggle('act',id===act)});
   var th=document.getElementById('sec-thresholds');
   if(th){
     var r2=th.getBoundingClientRect();
