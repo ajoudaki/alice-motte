@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>if(location.hash==='#s-cv')location.replace('cv.html')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alice Motte-Muñoz — Artist, Zurich</title>
@@ -366,6 +367,35 @@ html.js .rv.on{opacity:1;transform:none}
   .h-row{gap:1.2em}
   .h-row .pl{flex:0 0 8.5em}
 }
+
+/* ---------- homepage arrival: the artist, then the range of the work ---------- */
+#hometop{padding-top:5vh}
+#hometop h1.name{font-size:clamp(50px,6.4vw,92px)}
+.hero-id{display:flex;justify-content:space-between;align-items:flex-end;gap:5vw}
+.idline2{margin-top:1.1em;max-width:34em;line-height:1.5}
+#hometop .sig{margin-top:.7em;max-width:none;color:var(--ink2)}
+.idline2,#hometop .sig{position:relative;z-index:8;background:var(--ivory)}
+.portrait{flex:none;width:clamp(140px,14vw,205px);aspect-ratio:4/5;object-fit:cover;position:relative;z-index:8}
+.hero-works{display:flex;gap:1.5vw;margin-top:5vh;position:relative;z-index:8}
+.hw{flex:var(--r) 1 0;min-width:0;background:var(--ivory)}
+.hw img{width:100%;height:auto;aspect-ratio:var(--r);transition:opacity .4s}
+.hw:hover img{opacity:.88}
+.hw .ti{display:block;margin-top:.55em;font-style:italic;font-size:17px;line-height:1.25}
+.hw .m{display:block;font-size:15px;line-height:1.4;color:var(--ink2)}
+.morelink{border-bottom:1px solid var(--gold);color:var(--gold-ink)}
+#hometop+.sect{margin-top:14vh}
+@media (max-width:820px){
+  .hero-id{display:grid;grid-template-columns:1fr 27vw;gap:0 5vw;align-items:start}
+  .hero-id>div{display:contents}
+  #hometop h1.name{grid-column:1/-1;margin-bottom:.45em}
+  .idline2{margin-top:0}
+  .portrait{width:100%;grid-column:2;grid-row:2/4}
+  .hero-works{flex-wrap:wrap;gap:5vw 4vw}
+  .hw{flex:none;width:calc((86.4vw - 4vw)*var(--r)/var(--s,1))}
+  .hw:nth-child(-n+2){--s:1.482}
+  .hw:nth-child(3),.hw:nth-child(4){--s:2.142}
+  .hw:nth-child(5){width:60%}
+}
 </style>
 <script data-goatcounter="https://alicemottemunoz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -373,11 +403,11 @@ html.js .rv.on{opacity:1;transform:none}
 
 <header class="top">
   <nav aria-label="Primary">
-    <a href="#s-about">About</a>
-    <a href="#s-statement">Statement</a>
-    <a href="#s-cv">CV</a>
     <a href="#s-works">Works</a>
     <a href="available.html">Available</a>
+    <a href="#s-about">About</a>
+    <a href="#s-statement">Statement</a>
+    <a href="cv.html">CV</a>
     <a href="#s-contact">Contact</a>
   </nav>
 </header>
@@ -387,28 +417,39 @@ html.js .rv.on{opacity:1;transform:none}
 
 <!-- ================= ARRIVAL ================= -->
 <section class="hero wrap" id="hometop">
-  <h1 class="name fracture" id="fx-name" data-crack=".56 .567 .553 .564 .56" data-gap="1.5">
-    <span class="fr-inner">Alice<br>Motte&#8209;Muñoz</span>
-  </h1>
-  <p class="idline caps">French-Filipina artist · Zurich — photography, drawing,<br>watercolour, wax, printmaking, folded paper, urushi (Japanese lacquer)</p>
-  <p class="sig">“I treat my scars as golden seams, employing a&nbsp;kintsugi&nbsp;ethos.”</p>
-
-  <figure class="hero-lower g">
-    <figcaption class="cell plate-cap" style="--c:1/3;grid-row:1">
-      <span class="no">01</span>
-      <span class="ti">Reflections and Reflexions</span>, 2021
-      <span class="meta">Archival pigment print</span>
-    </figcaption>
-    <div class="cell imgcell" id="heroimg" style="--c:3/13;grid-row:1">
-      <img src="designs/golden-seam/assets/img/photo-reflections-and-reflexions.jpg" width="2048" height="1536" fetchpriority="high"
-           alt="Black-and-white self-portrait fragmented by reflective surfaces and feathers">
+  <div class="hero-id">
+    <div>
+      <h1 class="name fracture" id="fx-name" data-crack=".56 .567 .553 .564 .56" data-gap="1.5">
+        <span class="fr-inner">Alice<br>Motte&#8209;Muñoz</span>
+      </h1>
+      <p class="idline2">French-Filipina artist in Zurich. Watercolour, ink, printmaking, drawing, photography, wax, folded paper and urushi (Japanese lacquer).</p>
+      <p class="sig">“I treat my scars as golden seams, employing a&nbsp;kintsugi&nbsp;ethos.”</p>
     </div>
-  </figure>
-
-  <p class="tagline">Grace&nbsp;&nbsp;·&nbsp;&nbsp;Gesture&nbsp;&nbsp;·&nbsp;&nbsp;Presence&nbsp;&nbsp;·&nbsp;&nbsp;Light</p>
+    <img class="portrait" src="designs/golden-seam/assets/img/portrait-alice.jpg" width="955" height="1194" alt="Portrait of the artist Alice Motte-Muñoz">
+  </div>
+  <div class="hero-works" id="heroimg">
+    <a class="hw" style="--r:0.771" href="available.html#originals"><img src="designs/golden-seam/assets/img/available/aria.jpg" width="867" height="1125" alt="Watercolour figure in a flowing red dress"><span class="ti">Aria</span><span class="m">Watercolour, 2026</span></a>
+    <a class="hw" style="--r:0.711" href="available.html#originals"><img src="designs/golden-seam/assets/img/series/ink-teal-ink.jpg" width="782" height="1100" alt="Turquoise ink figure with two circular brushstrokes"><span class="ti">Filipiniana</span><span class="m">Indian ink, 2019</span></a>
+    <a class="hw" style="--r:1.391" href="light.html#w13"><img src="designs/golden-seam/assets/img/paper-fragmented-watercolour.jpg" width="1536" height="1104" alt="Horse in fragments of red, blue, violet and gold"><span class="ti">Untitled</span><span class="m">Watercolour</span></a>
+    <a class="hw" style="--r:0.750" href="available.html#monotypes"><img src="designs/golden-seam/assets/img/series/dancers-main.jpg" width="940" height="1253" alt="Dark red monotype of a dancer"><span class="ti">Flaming Dancer</span><span class="m">Monotype, 2020</span></a>
+    <a class="hw" style="--r:1.333" href="available.html#photography"><img src="designs/golden-seam/assets/img/photo-reflections-and-reflexions.jpg" width="2048" height="1536" alt="Black-and-white self-portrait fragmented by reflections and feathers"><span class="ti">Reflections and Reflexions</span><span class="m">Photograph, 2021</span></a>
+  </div>
 </section>
 
-<div class="sect wrap" id="s-about"><div class="sect-in"><span class="sect-no caps">01</span><h2 class="sect-t">About the artist</h2></div></div>
+<div class="sect wrap" id="s-works"><div class="sect-in"><span class="sect-no caps">01</span><h2 class="sect-t">Works</h2></div></div>
+
+<div class="wrap"><div class="thread rv">
+  <p>Many media, one thread. Whether in a photograph, a drawing or a print, the work looks for beauty through imperfection and repair, and for grace in the gesture that follows.</p>
+</div></div>
+
+<div class="wrap"><div class="mv-cards rv" id="mv-cards">
+  <a class="mv-card" href="breath.html"><img src="designs/golden-seam/assets/img/photo-maternal-sleep.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">I</span><h3>Breath</h3><p>Attention. Photographs and portraits.</p><span class="go">View 6 works →</span></a>
+  <a class="mv-card" href="becoming.html"><img src="designs/golden-seam/assets/img/series/ink-teal-ink.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">II</span><h3>Becoming</h3><p>Gesture. Figures on paper.</p><span class="go">View 15 works →</span></a>
+  <a class="mv-card" href="thresholds.html"><img src="designs/golden-seam/assets/img/photo-dignity.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">III</span><h3>Thresholds</h3><p>Passage. Photographs and forms.</p><span class="go">View 10 works →</span></a>
+  <a class="mv-card" href="light.html"><img src="designs/golden-seam/assets/img/series/dancers-solid.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">IV</span><h3>Light</h3><p>Release. Monotypes and prints.</p><span class="go">View 19 works →</span></a>
+</div></div>
+
+<div class="sect wrap" id="s-about"><div class="sect-in"><span class="sect-no caps">02</span><h2 class="sect-t">About the artist</h2></div></div>
 
 <!-- ================= ABOUT ================= -->
 <section class="about wrap" id="about">
@@ -416,14 +457,7 @@ html.js .rv.on{opacity:1;transform:none}
     <div class="cell bio rv" style="--c:2/7">
       <p class="lead">Alice Motte-Muñoz is a French-Filipina artist based in Zurich. Her practice moves across photography, drawing, watercolour, ink, wax, printmaking and folded paper, bringing intimate observation into dialogue with gesture, material change and cultural hybridity.</p>
       <p class="b">Born into French and Filipino heritage, she has lived and worked in London, Paris, Hong Kong and Manila. Photographs hold fleeting encounters, while pigment, wax and paper remain open to movement, pressure and change; across these processes, the body appears as a site of memory, cultural crossing and continual formation.</p>
-      <span class="caps sub-label">Formation</span>
-      <div class="h-rows">
-        <div class="h-row"><span class="pl">Courtauld Institute of&nbsp;Art</span><span class="fld">Art History</span></div>
-        <div class="h-row"><span class="pl">British Museum</span><span class="fld">Classical and Decorative Arts of Asia</span></div>
-        <div class="h-row"><span class="pl">Royal College of Art</span><span class="fld">Fine Arts and Humanities</span></div>
-        <div class="h-row"><span class="pl">Further programmes</span><span class="fld">Slade School of Fine Art · Royal Drawing School</span></div>
-        <div class="h-row"><span class="pl">Professional experience</span><span class="fld">Christie’s · Sotheby’s · Bonhams · Musée Barbier-Mueller, Geneva · Hayward Gallery, London</span></div>
-      </div>
+      <p class="b"><a class="morelink" href="cv.html">Full CV →</a></p>
     </div>
     <div class="cell reccell rv" style="--c:8/13;--d:120">
       <p class="caps" style="margin-bottom:1.6em">Selected recognition</p>
@@ -446,7 +480,7 @@ html.js .rv.on{opacity:1;transform:none}
   </div>
 </section>
 
-<div class="sect wrap" id="s-statement"><div class="sect-in"><span class="sect-no caps">02</span><h2 class="sect-t">Artist statement</h2></div></div>
+<div class="sect wrap" id="s-statement"><div class="sect-in"><span class="sect-no caps">03</span><h2 class="sect-t">Artist statement</h2></div></div>
 
 <!-- ================= STATEMENT ================= -->
 <section class="statement wrap" id="statement">
@@ -461,97 +495,7 @@ html.js .rv.on{opacity:1;transform:none}
   </div>
 </section>
 
-<div class="sect wrap" id="s-cv"><div class="sect-in"><span class="sect-no caps">03</span><h2 class="sect-t">Curriculum vitae</h2></div></div>
-
-<!-- ================= CV ================= -->
-<section class="cv wrap" id="cv">
-  <div class="g" style="align-items:start">
-    <div class="cell rv" style="--c:2/7">
-      <span class="caps cv-first">Education</span>
-      <div class="h-rows">
-        <div class="h-row"><span class="yr">2022</span><span class="what">École Municipale d’Arts Plastiques, <span class="d">Menton</span></span></div>
-        <div class="h-row"><span class="yr">2021</span><span class="what">Spring Term Drawing Intensive, <span class="d">Royal Drawing School, London</span></span></div>
-        <div class="h-row"><span class="yr">2019–20</span><span class="what"><em>MRes</em> Fine Arts and Humanities, <span class="d">Royal College of Art, London</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what">The Expanded Field of Drawing, <span class="d">Slade School of Fine Art, UCL</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what">Summer Drawing Development Programme, <span class="d">Royal Drawing School</span></span></div>
-        <div class="h-row"><span class="yr">2005–06</span><span class="what"><em>Postgraduate Diploma</em>, Classical and Decorative Arts of Asia, <span class="d">British Museum (scholarship)</span></span></div>
-        <div class="h-row"><span class="yr">2002–05</span><span class="what"><em>BA</em> History of Art, <span class="d">Courtauld Institute of Art</span></span></div>
-      </div>
-      <span class="caps sub-label">Residencies</span>
-      <div class="h-rows">
-        <div class="h-row"><span class="yr">2026</span><span class="what">Kyoto NPO Residency, <span class="d">Japan</span></span></div>
-        <div class="h-row"><span class="yr">2025</span><span class="what">Xenia Residency, <span class="d">Hampshire, UK</span></span></div>
-      </div>
-      <span class="caps sub-label">Talks &amp; curatorial</span>
-      <div class="h-rows">
-        <div class="h-row"><span class="yr">2022</span><span class="what">Curatorial text, <em>Notes of a Journey</em>, <span class="d">Galeria Presença, Porto, Portugal</span></span></div>
-        <div class="h-row"><span class="yr">2021</span><span class="what">Presentation, Research Biennale, <span class="d">Royal College of Art, London, UK</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what">Live lecture and drawing session, <span class="d">RCA Drawing, London, UK — 110+ attendees</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what">Talks and symposium, <em>Inside and Outside the Box</em>, <span class="d">Royal College of Art × Design Museum, London, UK</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what">Panellist, <em>2B or Not 2B: Why Draw?</em>, <span class="d">Messum’s Wiltshire, UK</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what">Presentation, <span class="d">The Photographers’ Gallery, London, UK</span></span></div>
-      </div>
-      <span class="caps sub-label">Publications</span>
-      <div class="h-rows">
-        <div class="h-row"><span class="yr">2021</span><span class="what">Digital exhibition catalogue, <span class="d">Kovet.art × Royal College of Art</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what">Photography Book, <span class="d">Royal Automobile Club, London</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what"><em>DIG</em> digital catalogue, <span class="d">Royal College of Art</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what">Exhibition catalogue, <span class="d">Ingram Collection Prize</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what">Exhibition catalogues, <span class="d">ING Discerning Eye Prize; Trinity Buoy Wharf Drawing Prize</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what">Selected and published, <span class="d">Murze Magazine</span></span></div>
-      </div>
-    </div>
-    <div class="cell rv" style="--c:8/13;--d:120">
-      <span class="caps cv-first">Awards &amp; prizes</span>
-      <div class="h-rows">
-        <div class="h-row"><span class="yr">2023</span><span class="what"><em>Finalist</em>, <span class="d">ING Discerning Eye Prize, London</span></span></div>
-        <div class="h-row"><span class="yr">2023</span><span class="what"><em>Second Prize</em>, <span class="d">Menton Photo Award, EMAP, France</span></span></div>
-        <div class="h-row"><span class="yr">2022</span><span class="what"><em>Finalist</em>, <span class="d">Menton Photo Award, EMAP, France</span></span></div>
-        <div class="h-row"><span class="yr">2022</span><span class="what"><em>Shortlisted</em>, <span class="d">Tebbs International Prize</span></span></div>
-        <div class="h-row"><span class="yr">2021</span><span class="what"><em>Selected</em>, <span class="d">Scottish Society of Artists, 123rd Annual Exhibition</span></span></div>
-        <div class="h-row"><span class="yr">2021</span><span class="what"><em>Highly Commended</em>, <span class="d">Ruth Borchard Self-Portrait Prize, UK</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what"><em>Finalist</em>, <span class="d">Ingram Collection Prize, UK</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what"><em>Shortlisted</em>, <span class="d">Derwent Art Prize, UK</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what"><em>Highly Commended</em>, <span class="d">V.A.O. Art Prize, UK</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what"><em>Finalist</em>, <span class="d">ING Discerning Eye Prize, UK</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what"><em>First Prize</em>, <span class="d">Trinity Buoy Wharf Drawing Prize, UK — by unanimous vote of the jury</span></span></div>
-        <div class="h-row"><span class="yr">2005</span><span class="what"><em>Scholarship</em>, <span class="d">British Museum, London</span></span></div>
-      </div>
-      <span class="caps sub-label">Selected exhibitions</span>
-      <div class="h-rows">
-        <div class="h-row"><span class="yr">2023</span><span class="what">Discerning Eye Prize, finalists’ exhibition, <span class="d">Mall Galleries, London</span></span></div>
-        <div class="h-row"><span class="yr">2023</span><span class="what">Menton Photo Award, finalists’ and winners’ exhibition, <span class="d">Serre de la Madone, Menton</span></span></div>
-        <div class="h-row"><span class="yr">2022</span><span class="what">EMAP group exhibition, <span class="d">Palais de l’Europe, Menton</span></span></div>
-        <div class="h-row"><span class="yr">2022</span><span class="what">Concours Photo EMAP, <span class="d">Serre de la Madone and Jardins Biovès, Menton</span></span></div>
-        <div class="h-row"><span class="yr">2021</span><span class="what">Scottish Society of Artists, 123rd Annual Exhibition, <span class="d">Royal Scottish Academy, Edinburgh</span></span></div>
-        <div class="h-row"><span class="yr">2021</span><span class="what">Ruth Borchard Self-Portrait Prize, <span class="d">online and Artsy</span></span></div>
-        <div class="h-row"><span class="yr">2021</span><span class="what">Kovet.art × Royal College of Art, <span class="d">online and Artsy</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what">Ingram Collection Prize, finalists, <span class="d">online</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what"><em>DIG</em>, Royal College of Art MRes, <span class="d">San Mei Gallery, London (online)</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what">Derwent Art Prize, shortlist, <span class="d">online</span></span></div>
-        <div class="h-row"><span class="yr">2020</span><span class="what">Work in Progress, <span class="d">Dyson Gallery, Royal College of Art</span></span></div>
-        <div class="h-row"><span class="yr">2019–20</span><span class="what">Trinity Buoy Wharf Drawing Prize, UK tour, <span class="d">Salisbury Museum; Trinity Buoy Wharf, London; De Montfort University, Leicester</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what">ING Discerning Eye Prize, finalists’ exhibition, <span class="d">Mall Galleries, London</span></span></div>
-        <div class="h-row"><span class="yr">2019</span><span class="what">Group exhibition, <span class="d">Slade School of Fine Art, London</span></span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="sect wrap" id="s-works"><div class="sect-in"><span class="sect-no caps">04</span><h2 class="sect-t">More works</h2></div></div>
-
-<div class="wrap"><div class="thread rv">
-  <p>Many media, one thread. Whether in a photograph, a drawing or a print, the work looks for beauty through imperfection and repair, and for grace in the gesture that follows.</p>
-</div></div>
-
-<div class="wrap"><div class="mv-cards rv" id="mv-cards">
-  <a class="mv-card" href="breath.html"><img src="designs/golden-seam/assets/img/photo-maternal-sleep.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">I</span><h3>Breath</h3><p>Attention. Photographs and portraits.</p><span class="go">View 6 works →</span></a>
-  <a class="mv-card" href="becoming.html"><img src="designs/golden-seam/assets/img/series/ink-teal-ink.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">II</span><h3>Becoming</h3><p>Gesture. Figures on paper.</p><span class="go">View 15 works →</span></a>
-  <a class="mv-card" href="thresholds.html"><img src="designs/golden-seam/assets/img/photo-dignity.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">III</span><h3>Thresholds</h3><p>Passage. Photographs and forms.</p><span class="go">View 10 works →</span></a>
-  <a class="mv-card" href="light.html"><img src="designs/golden-seam/assets/img/series/dancers-solid.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">IV</span><h3>Light</h3><p>Release. Monotypes and prints.</p><span class="go">View 19 works →</span></a>
-</div></div>
-
-<div class="sect wrap" id="s-contact"><div class="sect-in"><span class="sect-no caps">05</span><h2 class="sect-t">Contact</h2></div></div>
+<div class="sect wrap" id="s-contact"><div class="sect-in"><span class="sect-no caps">04</span><h2 class="sect-t">Contact</h2></div></div>
 
 <!-- ================= CONTACT ================= -->
 <footer class="contact wrap" id="contact">
@@ -662,36 +606,12 @@ var plan=[
   {el:'#heroimg', at:0, dy:6,  keepx:true, exact:true, dOnly:true},
   {el:'#heroimg', at:1, dy:-6, keepx:true, exact:true, dOnly:true},
   {el:'#heroimg', at:1, dy:40, keepx:true, exact:true, dOnly:true},
-  {el:'#about', at:.08, xf:.535, xm:.028},
+  {el:'#s-works', at:0, dy:-40, xf:.965, xm:.028},
+  {el:'#mv-cards', at:1, xf:.965, xm:.028},
+  {el:'#s-about', at:0, dy:-40, xf:.535, xm:.028},
   {el:'#about', at:1,  xf:.535, xm:.028},
-  {el:'#statement', at:.12, xf:.535, xm:.028},
-  {el:'#statement', at:.5,  xf:.53,  xm:.028, node:true},
+  {el:'#statement', at:.5,  xf:.53,  xm:.028},
   {el:'#statement', at:1,   xf:.53,  xm:.028},
-  {el:'#cv', at:.04, xf:.535, xm:.028},
-  {el:'#cv', at:1,  xf:.535, xm:.028},
-  {el:'#w02', at:.5,  xf:.51,  xm:.028},
-  {el:'#w03', at:.5,  xf:.53,  xm:.028},
-  {el:'#w04', at:.5,  xf:.455, xm:.028},
-  {el:'#sec-becoming', at:.04, xf:.52, xm:.028},
-  {el:'#w05', at:.5,  xf:.53,  xm:.028},
-  {el:'#w06', at:.5,  xf:.60,  xm:.028},
-  {el:'#w07', at:.5,  xf:.40,  xm:.028},
-  {el:'#sec-thresholds', at:0, dy:-46, xf:.40, xm:.05},
-  {el:'#sec-thresholds', at:0, dy:0,   xf:.40, xm:.05, stepin:true, exact:true},
-  {el:'#sec-thresholds', at:0, dy:96,  xf:.40, xm:.05, exact:true},
-  {el:'#w08', at:0, dy:-40, xf:.36, xm:.036},
-  {el:'#w08', at:0, dy:6,  keepx:true, exact:true, dOnly:true},
-  {el:'#w08', at:1, dy:-6, keepx:true, exact:true, dOnly:true},
-  {el:'#w09', at:.5,  xf:.36, xm:.036},
-  {el:'#w10', at:.5,  xf:.36, xm:.036},
-  {el:'#interlude', at:.55, xf:.36, xm:.036, node:true, branch:1},
-  {el:'#sec-thresholds', at:1, dy:-84, stepcorner:true, xf:.36, xm:.05, exact:true},
-  {el:'#sec-thresholds', at:1, dy:30,  xf:.36, xm:.05, exact:true},
-  {el:'#w11', at:.5,  xf:.53,  xm:.028},
-  {el:'#w12', at:.5,  xf:.53,  xm:.028},
-  {el:'#w13', at:.5,  xf:.525, xm:.028},
-  {el:'#w14', at:.5,  xf:.53,  xm:.028},
-  {el:'#mv-cards', at:.5, xf:.5, xm:.5},
   {el:'#contact', at:.06, xf:.615, xm:.028, exact:true},
   {el:'#contact', at:.2,  xf:.615, xm:.028, node:true, exact:true},
   {email:true}
