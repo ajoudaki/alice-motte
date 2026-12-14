@@ -378,6 +378,14 @@ html.js .rv.on{opacity:1;transform:none}
 .idline2,#hometop .sig{position:relative;z-index:8;background:var(--ivory)}
 .portrait{flex:none;width:clamp(140px,14vw,205px);aspect-ratio:4/5;object-fit:cover;position:relative;z-index:8}
 .hero-works{display:flex;gap:1.5vw;margin-top:clamp(76px,12vh,130px);position:relative;z-index:8}
+.recog{margin-top:clamp(36px,6vh,64px);padding:1.5em 0 1.6em;border-top:1px solid var(--gold);border-bottom:1px solid var(--hair);position:relative;z-index:8;background:var(--ivory)}
+.recog .caps{display:block;color:var(--gold-ink);margin-bottom:1.1em}
+.recog ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25em 3vw}
+.recog li{font-size:16.5px;line-height:1.35;color:var(--ink2)}
+.recog li b{display:block;font-weight:400;font-style:italic;font-size:clamp(19px,1.5vw,23px);color:var(--ink);margin-bottom:.12em}
+.recog li.win b{font-weight:600;font-style:normal}
+.recog+.hero-works{margin-top:clamp(44px,7vh,80px)}
+@media (max-width:820px){.recog ul{grid-template-columns:1fr 1fr;gap:1.1em 5vw}.recog li{font-size:15px}.recog li b{font-size:18px}.recog+.hero-works{margin-top:44px}}
 .hw{flex:var(--r) 1 0;min-width:0;background:var(--ivory)}
 .hw img{width:100%;height:auto;aspect-ratio:var(--r);transition:opacity .4s}
 .hw:hover img{opacity:.88}
@@ -428,6 +436,19 @@ html.js .rv.on{opacity:1;transform:none}
     </div>
     <img class="portrait" src="designs/golden-seam/assets/img/portrait-alice.jpg" width="955" height="1194" alt="Portrait of the artist Alice Motte-Muñoz">
   </div>
+  <div class="recog" id="recognition">
+    <span class="caps">Recognition</span>
+    <ul>
+      <li class="win"><b>First Prize</b>Trinity Buoy Wharf Drawing Prize, 2019</li>
+      <li class="win"><b>Second Prize</b>Menton Photo Award, 2023</li>
+      <li><b>Finalist</b>ING Discerning Eye Prize, 2019 and 2023</li>
+      <li><b>Finalist</b>Ingram Prize, 2020</li>
+      <li><b>Highly commended</b>Ruth Borchard Self-Portrait Prize, 2021</li>
+      <li><b>Shortlisted</b>Derwent Art Prize, 2020</li>
+      <li><b>Scholarship</b>British Museum, 2005</li>
+      <li><b>Spotlight Artist</b>The Wick, 2025</li>
+    </ul>
+  </div>
   <div class="hero-works" id="heroimg">
     <a class="hw" style="--r:0.771" href="available.html#originals"><img src="designs/golden-seam/assets/img/available/aria.jpg" width="867" height="1125" alt="Watercolour figure in a flowing red dress"><span class="ti">Aria</span><span class="m">Watercolour, 2026</span></a>
     <a class="hw" style="--r:0.711" href="available.html#originals"><img src="designs/golden-seam/assets/img/series/ink-teal-ink.jpg" width="782" height="1100" alt="Turquoise ink figure with two circular brushstrokes"><span class="ti">Filipiniana</span><span class="m">Indian ink, 2019</span></a>
@@ -441,14 +462,14 @@ html.js .rv.on{opacity:1;transform:none}
 <div class="sect wrap" id="s-works"><div class="sect-in"><span class="sect-no caps">01</span><h2 class="sect-t">Works</h2></div></div>
 
 <div class="wrap"><div class="thread rv">
-  <p>Many media, one thread. Whether in a photograph, a drawing or a print, the work looks for beauty through imperfection and repair, and for grace in the gesture that follows.</p>
+  <p>Many media, one thread: grace. Whether in a photograph, a drawing or a print, the work looks first for grace, in a gesture or a body at rest, and then for beauty through imperfection and repair: the golden seam.</p>
 </div></div>
 
 <div class="wrap"><div class="mv-cards rv" id="mv-cards">
-  <a class="mv-card" href="breath.html"><img src="designs/golden-seam/assets/img/photo-maternal-sleep.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">I</span><h3>Breath</h3><p>Attention. Photographs and portraits.</p><span class="go">View 6 works →</span></a>
-  <a class="mv-card" href="becoming.html"><img src="designs/golden-seam/assets/img/series/ink-teal-ink.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">II</span><h3>Becoming</h3><p>Gesture. Figures on paper.</p><span class="go">View 15 works →</span></a>
+  <a class="mv-card" href="breath.html"><img src="designs/golden-seam/assets/img/photo-maternal-sleep.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">I</span><h3>Breath</h3><p>Attention. Photographs and portraits.</p><span class="go">View 7 works →</span></a>
+  <a class="mv-card" href="becoming.html"><img src="designs/golden-seam/assets/img/series/ink-teal-ink.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">II</span><h3>Becoming</h3><p>Gesture. Figures on paper.</p><span class="go">View 14 works →</span></a>
   <a class="mv-card" href="thresholds.html"><img src="designs/golden-seam/assets/img/photo-suspended-figures.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">III</span><h3>Thresholds</h3><p>Passage. Photographs and forms.</p><span class="go">View 10 works →</span></a>
-  <a class="mv-card" href="light.html"><img src="designs/golden-seam/assets/img/series/dancers-solid.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">IV</span><h3>Light</h3><p>Release. Monotypes and prints.</p><span class="go">View 19 works →</span></a>
+  <a class="mv-card" href="light.html"><img src="designs/golden-seam/assets/img/series/dancers-solid.jpg" loading="lazy" decoding="async" alt=""><span class="k caps">IV</span><h3>Light</h3><p>Release. Monotypes and prints.</p><span class="go">View 21 works →</span></a>
 </div></div>
 
 <div class="sect wrap" id="s-about"><div class="sect-in"><span class="sect-no caps">02</span><h2 class="sect-t">About the artist</h2></div></div>
@@ -457,17 +478,17 @@ html.js .rv.on{opacity:1;transform:none}
 <section class="about wrap" id="about">
   <div class="g" style="align-items:start">
     <div class="cell bio rv" style="--c:2/7">
-      <p class="lead">Alice Motte-Muñoz is a Filipina-French artist based in Zurich. Her practice moves across photography, drawing, watercolour, ink, wax, printmaking and folded paper, bringing intimate observation into dialogue with gesture, material change and cultural hybridity.</p>
+      <p class="lead">Alice Motte-Muñoz is a Filipina-French artist based in Zurich. Her practice moves across photography, drawing, watercolour, ink, wax, printmaking, folded paper and urushi lacquer, bringing intimate observation into dialogue with gesture, material change and cultural hybridity.</p>
       <p class="b">Born into Filipino and French heritage, she has lived and worked in London, Paris, Hong Kong and Manila. Photographs hold fleeting encounters, while pigment, wax and paper remain open to movement, pressure and change; across these processes, the body appears as a site of memory, cultural crossing and continual formation.</p>
-      <p class="b"><strong style="font-weight:600;color:var(--ink)">Commissions.</strong> Alice accepts commissions. For Mirazur in Menton, Mauro Colagreco’s three-Michelin-star restaurant, named World’s Best Restaurant in 2019, she created two commissions of hand-painted origami butterflies and ladybirds for its most valued guests. At 80 Strand, the landmark Art Deco building in London, she was one of a small group of artists commissioned for its restoration: six of her photographs are in its permanent collection. <a class="morelink" href="available.html#commissions">Discuss a commission →</a></p>
+      <p class="b"><strong style="font-weight:600;color:var(--ink)">Commissions.</strong> Alice accepts commissions in watercolour, ink, photography, hand-painted origami and urushi, the Japanese art of lacquer. She welcomes a new challenge, including works that combine media, such as a photographic print painted with lacquer. For Mirazur in Menton, Mauro Colagreco’s three-Michelin-star restaurant, named World’s Best Restaurant in 2019, she created two commissions of hand-painted origami butterflies and ladybirds for its most valued guests. At 80 Strand, the landmark Art Deco building in London, she was one of a small group of artists commissioned for its restoration: six of her photographs are in its permanent collection. <a class="morelink" href="available.html#commissions">Discuss a commission →</a></p>
       <p class="b"><a class="morelink" href="cv.html">Full CV →</a></p>
     </div>
     <div class="cell reccell rv" style="--c:8/13;--d:120">
       <p class="caps" style="margin-bottom:1.6em">Selected recognition</p>
       <div class="h-rows">
         <div class="h-row"><span class="yr">2025</span><span class="what"><em>Spotlight Artist</em>, <span class="d">The Wick</span></span></div>
-        <div class="h-row"><span class="yr">2023</span><span class="what"><em>Second Prize</em>, <span class="d">Photo Menton EMAP Award, France</span></span></div>
-        <div class="h-row"><span class="yr">2023</span><span class="what"><em>Finalist</em>, <span class="d">ING Discerning Eye, UK</span><span class="sub">Also a finalist in 2019</span></span></div>
+        <div class="h-row"><span class="yr">2023</span><span class="what"><em>Second Prize</em>, <span class="d">Menton Photo Award, EMAP, France</span></span></div>
+        <div class="h-row"><span class="yr">2023</span><span class="what"><em>Finalist</em>, <span class="d">ING Discerning Eye Prize, UK</span><span class="sub">Also a finalist in 2019</span></span></div>
         <div class="h-row"><span class="yr">2021</span><span class="what"><em>Highly commended</em>, <span class="d">Ruth Borchard Self-Portrait Prize, UK</span></span></div>
         <div class="h-row"><span class="yr">2020</span><span class="what"><em>Finalist</em>, <span class="d">Ingram Collection Prize, UK</span></span></div>
         <div class="h-row"><span class="yr">2020</span><span class="what"><em>Shortlisted</em>, <span class="d">Derwent Art Prize, UK</span></span></div>
@@ -492,6 +513,7 @@ html.js .rv.on{opacity:1;transform:none}
       <p class="grace">Grace is not perfection.<br><em>It is the capacity to remain open while&nbsp;changing.</em></p>
     </div>
     <div class="cell slipped rv" style="--c:8/13;--d:120">
+      <p class="body">I am a visual artist working in watercolour, ink, drawing, monotype, photography and urushi, the Japanese art of lacquer. Two ideas run through everything I make. The first is grace: the poise of a body in movement or at rest, and the grace that holds in adversity. The second is beauty through imperfection and repair. As in kintsugi, where a break is mended with gold and left in view, I treat scars as golden seams.</p>
       <p class="body">“Kintsugi offers an enduring image: a fracture need not be disguised in order for a form to remain whole. The works gathered here do not document suffering. They attend instead to the ways presence persists — in care, movement, colour and the decision to begin again.”</p>
       <p class="body">“My work begins with attention: the pause before a gesture, the weight of light, the movement of ink across paper, the intimacy of a body at rest. Each material carries its own tempo — photography fixes a fleeting encounter; water and pigment remain mobile; wax holds the memory of heat; folded paper turns a flat surface into a body.”</p>
     </div>
