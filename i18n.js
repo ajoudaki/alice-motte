@@ -9,7 +9,7 @@ var LABEL={en:'Language',de:'Sprache',fr:'Langue',es:'Idioma',it:'Lingua',tl:'Wi
 function norm(s){return s.replace(/\s+/g,' ').trim()}
 var TZ={'Europe/Madrid':'es','Atlantic/Canary':'es','Africa/Ceuta':'es','America/Mexico_City':'es','America/Bogota':'es','America/Lima':'es','America/Santiago':'es','America/Argentina/Buenos_Aires':'es','America/Caracas':'es','America/Montevideo':'es','America/Guayaquil':'es','America/La_Paz':'es','America/Asuncion':'es','America/Panama':'es','America/Costa_Rica':'es','America/Guatemala':'es','America/Santo_Domingo':'es','America/Havana':'es',
 'Europe/Rome':'it','Europe/San_Marino':'it','Europe/Vatican':'it','Europe/Paris':'fr','Europe/Monaco':'fr',
-'Europe/Zurich':'de','Europe/Berlin':'de','Europe/Vienna':'de','Europe/Busingen':'de','Europe/Vaduz':'de','Asia/Manila':'tl','Asia/Tokyo':'ja'};
+'Europe/Zurich':'de','Europe/Berlin':'de','Europe/Vienna':'de','Europe/Busingen':'de','Europe/Vaduz':'de','Asia/Tokyo':'ja'};
 function pick(){
   var m=location.search.match(/[?&]lang=([a-z]{2})\b/);
   if(m&&CODES.indexOf(m[1])>-1){try{localStorage.setItem(KEY,m[1])}catch(e){}return m[1]}
