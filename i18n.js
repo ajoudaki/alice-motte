@@ -58,18 +58,22 @@ function bar(){
   d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-l]');if(!a)return;e.preventDefault();lang=a.getAttribute('data-l');
     try{localStorage.setItem(KEY,lang)}catch(x){}set(false);apply()});
   var st=document.createElement('style');
-  st.textContent='.lang-bar{display:flex;justify-content:flex-end;padding:14px var(--pad,5vw) 0;font-family:Lato,system-ui,sans-serif;position:relative;z-index:40}'
-  +'.lang-btn{display:inline-flex;align-items:center;gap:.6em;background:transparent;border:1px solid rgba(176,138,60,.7);color:#8a6a2c;padding:.5em .85em .5em .7em;cursor:pointer;font:inherit;line-height:1}'
-  +'.lang-btn:hover,.lang-bar.open .lang-btn{background:rgba(176,138,60,.1)}'
-  +'.lang-btn .lb{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}'
-  +'.lang-btn .cur{font-size:13.5px;color:#1f1d1a;padding-left:.7em;border-left:1px solid rgba(176,138,60,.5)}'
-  +'.lang-btn .car{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:.2em}'
-  +'.lang-bar .ls{display:none;position:absolute;right:var(--pad,5vw);top:calc(100% + 4px);flex-direction:column;min-width:190px;background:#f6f2ea;border:1px solid rgba(176,138,60,.55);box-shadow:0 18px 40px rgba(40,30,10,.10);padding:.5em 0}'
+  st.textContent='.lang-bar{display:flex;justify-content:flex-end;padding:12px var(--pad,5vw) 0;font-family:Lato,system-ui,sans-serif;position:relative;z-index:40}'
+  +'.lang-btn{display:inline-flex;align-items:center;gap:.5em;background:transparent;border:0;color:#7d7566;padding:.3em 0;cursor:pointer;font:inherit;line-height:1}'
+  +'.lang-btn svg{width:15px;height:15px;color:#a5823c}'
+  +'.lang-btn:hover,.lang-bar.open .lang-btn{color:#1f1d1a}'
+  +'.lang-btn .lb{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}'
+  +'.lang-btn .cur{font-size:12px;padding-left:.55em;border-left:1px solid rgba(176,138,60,.45)}'
+  +'.lang-btn .car{width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:.15em}'
+  +'.lang-bar .ls{display:none;position:absolute;right:var(--pad,5vw);top:calc(100% + 4px);flex-direction:column;min-width:160px;background:#f6f2ea;border:1px solid rgba(176,138,60,.55);box-shadow:0 18px 40px rgba(40,30,10,.10);padding:.4em 0}'
   +'.lang-bar.open .ls{display:flex}'
-  +'.lang-bar .ls a{color:#1f1d1a;text-decoration:none;padding:.6em 1.3em;font-size:15px;white-space:nowrap}'
+  +'.lang-bar .ls a{color:#1f1d1a;text-decoration:none;padding:.55em 1.2em;font-size:13.5px;white-space:nowrap}'
   +'.lang-bar .ls a:hover{background:rgba(176,138,60,.12)}.lang-bar .ls a.on{font-weight:700;color:#8a6a2c}'
-  +'@media (max-width:820px){.lang-bar{padding:12px 4vw 0}.lang-bar .ls{right:4vw}html:not([lang=en]) .top a{font-size:9.3px;letter-spacing:0}html:not([lang=en]) .top a+a::before{margin:0 .3em 0 .05em}html[lang=ja] .top a{font-size:10.5px}}'
-  +'@media (min-width:821px){header.top nav{display:flex;flex-direction:column;align-items:flex-end;gap:.75em}header.top nav a::before{content:none !important}header.top nav a{font-size:12.5px !important;letter-spacing:.24em !important}body.landing header.top{position:absolute;right:0;left:0;z-index:20}body.landing #hometop{padding-top:9vh}}';
+  +'header.top nav a{font-family:"EB Garamond",Georgia,serif !important;font-weight:400 !important;text-transform:none !important;letter-spacing:.005em !important;color:#1f1d1a;transition:color .25s}'
+  +'header.top nav a:hover{color:#8a6a2c;font-style:italic}'
+  +'@media (min-width:821px){header.top nav{display:flex;flex-direction:column;align-items:flex-end;gap:.28em}header.top nav a::before{content:none !important}header.top nav a{font-size:25px !important;line-height:1.25}body.landing header.top{position:absolute;right:0;left:0;z-index:20}body.landing #hometop{padding-top:9vh}}'
+  +'@media (max-width:820px){.lang-bar{padding:10px 4vw 0}.lang-bar .ls{right:4vw}header.top nav{display:grid;width:100%;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:.3em 1.2em}header.top nav a{font-size:20px !important}header.top nav a::before{content:none !important}header.top nav a:nth-child(3n){text-align:right}header.top nav a:nth-child(3n+2){text-align:center}html[lang=ja] header.top nav a{font-size:17px !important}}'
+  +'@media (max-width:345px){header.top nav{gap:.3em .5em}header.top nav a{font-size:16.5px !important}}';
   document.head.appendChild(st);
   document.body.insertBefore(d,document.body.firstChild);
 }
