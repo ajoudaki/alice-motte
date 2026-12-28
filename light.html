@@ -149,6 +149,8 @@ body.loaded #fx-name .fcopy.r{transform:translate(1.5px,3px)}
 /* ---------- series: a compact set of related works ---------- */
 .series{position:relative;z-index:8}
 .series .plate-cap{margin-bottom:1.6em}
+.mobile-loop{display:flex;justify-content:center;margin:0 0 clamp(22px,4vh,52px)}
+.mobile-loop video{display:block;width:min(430px,76vw);height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,#000 95%,transparent);mask-composite:intersect}
 .series-grid{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:1.6vw;align-items:center}
 .series-grid img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
 .thread{max-width:44em;margin-top:6vh}
@@ -468,6 +470,8 @@ html.js .rv.on{opacity:1;transform:none}
       <span class="ti">Flaming Dancer</span>
       <span class="meta">Thirteen more from the same series</span>
     </figcaption>
+    <div class="mobile-loop" aria-hidden="true"><video muted loop playsinline autoplay preload="metadata" width="720" height="1040" poster="designs/golden-seam/assets/video/flaming-dancers-mobile.jpg"><source src="designs/golden-seam/assets/video/flaming-dancers-mobile.mp4" type="video/mp4"></video></div>
+    <script>(function(){var v=document.querySelector('.mobile-loop video');if(v&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})();</script>
     <div class="series-grid">
       <img src="designs/golden-seam/assets/img/series/dancers-pair.jpg" width="984" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
       <img src="designs/golden-seam/assets/img/series/dancers-overlap.jpg" width="958" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
