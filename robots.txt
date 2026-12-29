@@ -48,3 +48,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://alicemottemunoz.com/sitemap.xml
