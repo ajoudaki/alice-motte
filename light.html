@@ -160,8 +160,10 @@ body.loaded #fx-name .fcopy.r{transform:translate(1.5px,3px)}
 .series{position:relative;z-index:8}
 .series .plate-cap{margin-bottom:1.6em}
 .mobile-loop{display:flex;justify-content:center;margin:0 0 clamp(22px,4vh,52px)}
-.mobile-loop video{display:block;width:min(430px,76vw);height:auto;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,#000 95%,transparent);mask-composite:intersect}
-@media (min-width:821px){.mobile-loop video{width:min(1080px,92%)}}
+.mobile-loop .ml{position:relative;display:block;width:min(430px,76vw)}
+.mobile-loop .ml::after{content:"";position:absolute;inset:-1px;pointer-events:none;box-shadow:inset 0 0 26px 18px #FBF8F3}
+.mobile-loop video{display:block;width:100%;height:auto;pointer-events:none}
+@media (min-width:821px){.mobile-loop .ml{width:min(1080px,92%)}}
 .series-grid{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:1.6vw;align-items:center}
 .series-grid img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
 .thread{max-width:44em;margin-top:6vh}
@@ -481,8 +483,8 @@ html.js .rv.on{opacity:1;transform:none}
       <span class="ti">Flaming Dancer</span>
       <span class="meta">Thirteen more from the same series</span>
     </figcaption>
-    <div class="mobile-loop" aria-hidden="true"><video muted loop playsinline preload="metadata"></video></div>
-    <script>(function(){var v=document.querySelector('.mobile-loop video');if(!v)return;var p='designs/golden-seam/assets/video/flaming-dancers-mobile',w=window.matchMedia&&matchMedia('(min-width:821px)').matches;if(w)p+='-wide';v.width=w?1200:720;v.height=w?640:1040;v.poster=p+'.jpg';if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))v.autoplay=true;v.src=p+'.mp4';})();</script>
+    <div class="mobile-loop" aria-hidden="true"><span class="ml"><video muted loop playsinline preload="metadata"></video></span></div>
+    <script>(function(){var v=document.querySelector('.mobile-loop video');if(!v)return;var p='designs/golden-seam/assets/video/flaming-dancers-mobile',w=window.matchMedia&&matchMedia('(min-width:821px)').matches;if(w)p+='-wide';v.width=w?1200:720;v.height=w?640:1040;v.poster=p+'.jpg';if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))v.autoplay=true;v.muted=true;v.src=p+'.mp4';if(v.autoplay){var pl=function(){var r=v.play();if(r&&r.catch)r.catch(function(){})};pl();document.addEventListener('touchstart',pl,{once:true,passive:true})}})();</script>
     <div class="series-grid">
       <img src="designs/golden-seam/assets/img/series/dancers-pair.jpg" width="984" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
       <img src="designs/golden-seam/assets/img/series/dancers-overlap.jpg" width="958" height="1100" loading="lazy" decoding="async" alt="Red monotype of a dancer, from the Flaming Dancer series">
